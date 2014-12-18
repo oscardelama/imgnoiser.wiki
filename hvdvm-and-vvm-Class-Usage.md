@@ -91,14 +91,14 @@ You will get a list of the class functions with links to more detailed documenta
 # "../data-raw/my.vvm.imn" file doe not contain the package options.
 ```
 
-# Introduction to Model Fitting # {#intro-fit}
+# Introduction to Model Fitting # 
 
 The concept of model in the `imgnoiser` package involves two concepts:
 
 1. *Model Data*: The specific data which will be used as the observations over which we want to fit a model.
 2. *Model Family*: The mathematical model we want to fit over the data mentioned in the previous point. 
 
-## Model Data Source ## {#model-data}
+## Model Data Source ## 
 
 Actually, only one data source exists by default and its called the standard data model and its named `std.var`. This model comes from the *variance* result we got after calling to the `hvdvm$digest()` function. More precisely, the `std.var` data model contains part of the data we get reading the `my.obj$var.df` variable. In this standard model, `mean` is the predictor variable (x) and `var` is the predicted one; and this pair of (x, y) observations are grouped by `channel`.
 
@@ -108,7 +108,7 @@ When a function requires, as an argument (`model.data.name`), the name of a data
 
 Unless you provide more models, leave the default value for those `model.data.name` arguments, as we will do in the following examples.
 
-## Model Family ## {#model-family}
+## Model Family ## 
 
 We can choose, among different statistical models, the one that we want to fit to the data source. We group those models by the R function that actually makes the fitting. 
 
@@ -134,13 +134,10 @@ We can start using a simple (OLS: ordinary least squares) line fitting. To this 
 my.obj$fit.model()
 ```
 
-
 ```
 # The model "standard" was succesfully fitted using:
 # lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
 ```
-
-
 
 The output after the model fitting mentions the model family (`lm`), the formula (`formula`) and the source data (`data = model.src("std.var")`). If there would be other parameters in the calling to the `lm()` function, they will appear in this output. Everything sent to the fitting functions will appear in this output; nothing is sent "under the hood".
 
@@ -154,22 +151,19 @@ We can call the `my.obj$fit.model()` function again but with an argument for the
 
 Lets fit a robust linear model using as weight the reciprocal squared values of the mean:
 
-
 ```r
 # This time we will set the model name and model family parameters
 my.object$fit.model(model.name = 'weighted', model.family = 'lmrob', weights=1/mean^2)
 ```
-
 
 ```
 # The model "weighted" was succesfully fitted using:
 # lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
 ```
 
-
 Notice how we specify the `weights` argument for the `lmrob` function using the variable names in our model. All the parameters that don't correspond to the `my.obj$fit.model()` function are passed directly to the fitting function. This allows the use any and every parameter available for them.
 
-## Model Predictions ## {#model-pred}
+## Model Predictions ##
 
 We can get the predictions from the `standard` model we just fit, by calling the `my.obj$get.model.predictions()` function with the default arguments:
 
@@ -180,17 +174,16 @@ preds <- my.obj$get.model.predictions()
 head(preds)
 ```
 
-
 Table: **Model predictions: lm**
 
-   mean      var   channel   sderr       lcl      ucl
--------  -------  --------  -------  -------  -------
-  15.58    12.03       Red   3.40       5.36    18.71
-  27.05    17.13       Red   3.37      10.52    23.73
-  46.97    25.98       Red   3.31      19.48    32.47
-  81.55    41.37       Red   3.22      35.05    47.69
- 141.59    68.17       Red   3.09      62.12    74.22
- 245.82   114.92       Red   2.92     109.20   120.64
+   mean |    var | channel | sderr |     lcl |    ucl
+------- |------- |-------- |-------| ------- |-------
+  15.58 |  12.03 |     Red | 3.40  |    5.36 |  18.71
+  27.05 |  17.13 |     Red | 3.37  |   10.52 |  23.73
+  46.97 |  25.98 |     Red | 3.31  |   19.48 |  32.47
+  81.55 |  41.37 |     Red | 3.22  |   35.05 |  47.69
+ 141.59 |  68.17 |     Red | 3.09  |   62.12 |  74.22
+ 245.82 | 114.92 |     Red | 2.92  |  109.20 | 120.64
 
 The columns in the resulting data frame are:
 
@@ -211,17 +204,16 @@ preds$ucl <- preds$var + 2.5*preds$sderr
 head(preds)
 ```
 
-
 Table: **Customized Confidence Limits**
 
-   mean      var   channel   sderr       lcl      ucl
--------  -------  --------  -------  -------  -------
-  15.58    12.03       Red   3.40       3.52    20.54
-  27.05    17.13       Red   3.37       8.70    25.55
-  46.97    25.98       Red   3.31      17.69    34.26
-  81.55    41.37       Red   3.22      33.31    49.43
- 141.59    68.17       Red   3.09      60.45    75.88
- 245.82   114.92       Red   2.92     107.63   122.21
+   mean |    var | channel | sderr  |    lcl |    ucl
+------- |------- |-------- |------- |------- |-------
+  15.58 |  12.03 |     Red | 3.40   |   3.52 |  20.54
+  27.05 |  17.13 |     Red | 3.37   |   8.70 |  25.55
+  46.97 |  25.98 |     Red | 3.31   |  17.69 |  34.26
+  81.55 |  41.37 |     Red | 3.22   |  33.31 |  49.43
+ 141.59 |  68.17 |     Red | 3.09   |  60.45 |  75.88
+ 245.82 | 114.92 |     Red | 2.92   | 107.63 | 122.21
 
 This model predictions span the complete range of predictor values in the original data source:
 
@@ -268,7 +260,7 @@ Table: **Model predictions: Weighted**
  141.59    66.202       Red   0.2842     65.65    66.759
  245.82   113.773       Red   0.5383    112.72   114.829
 
-## Model Summary ## {#model-sum}
+## Model Summary ## 
 
 To get the model summary, we call the `my.obj$print.model.summary()` function. 
 
@@ -370,7 +362,6 @@ Because we did not specify a model name in the call to the `my.obj$print.model.s
 
 By default this function prints the summary of each fitted `channel`. You can use the `select` parameter to choose which specific models summaries you want. You can pick them by index value (between 1 and 4) or by `channel` label. For example, lets get the summary for the `Blue` channel in the `weighted` model:
 
-
 ```r
 # Get a data frame with the model predictions
 my.obj$print.model.summary('weighted', select='Blue')
@@ -415,7 +406,7 @@ my.obj$print.model.summary('weighted', select='Blue')
 
 This function calls the `base::summary()` function corresponding to the model family used for the model fitting. Those functions accepts other parameters you can also specify when calling to the `my.obj$print.model.summary()` function.
 
-## Model Objects ## {#model-obj}
+## Model Objects ## 
 
 The R functions that actually fit the models, like `lm()` or `lmrob()`, return an object which can be used in other R functions supporting them.  
 
@@ -458,9 +449,6 @@ Table: **Customized Model predictions**
  1500   753.0
 
 The `my.obj$get.model()` function has a `select` parameter to get a list with only selected models, i.e. for specific channels. We can select the channel by label or by index. For example, we will use the `confint()` function, to get the confidence intervals for the coefficients in the regression for the `Red` channel.
-
-
-
 
 
 ```r
@@ -520,16 +508,13 @@ my.obj$exists.model('standard')
 # [1] FALSE
 ```
 
-# Plotting # {#plot}
-
-
+# Plotting # 
 
 There is nothing like a good plot to let the data speak by itself, showing us its features, validating our assumptions or raising new questions.
 
 With the data we get through the variables `my.obj$var.df`, `my.obj$cov.df`, `hvdvm$photo.conditions.df` and the `my.obj$get.model.predictions()` function, we can built any kind of plot we want. However the function `my.obj$plot()` provides an easy way to plot the data and a model already fitted, either together or individually.
 
 By default, without any argument, the `my.obj$plot()` function just plots the standard data model observations. Using the `model.name` parameter, we can include a fitted model in the plot. As a convenience, if we set this parameter to `TRUE`, *the default model* will be plotted. As we already saw, this is the one with the same name as the `fit.model.name` option value, which by default is `standard`.
-
 
 ```r
 # Rebuild the previously deleted 'standard' model
@@ -555,9 +540,6 @@ The `my.obj$plot()` function returns a `ggplot2::ggplot` object which you can us
 For example, the `standard` and the `weighted` plots are very much alike to each other, except in their interception to the `y` axis, close to the axes origin. To notice this, we will "plot" both models without printing them, with the `x` axis limits to the `0, 300` range and the y axis to `0, 150`. We will call to [this function](https://github.com/hadley/ggplot2/wiki/Share-a-legend-between-two-ggplot2-graphs), using those plot objects as arguments, to draw both plots sharing the same title, `y` axis label and legend.
 
 
-
-
-
 ```r
 # Get the OLS linear regression plot
 std.plot <- my.obj$plot(model.name=TRUE, print=FALSE, 
@@ -579,7 +561,7 @@ shared.legend(std.plot
 
 Now we can clearly notice how the OLS linear regression, misses the data trend close to the origin, while the weighted one correctly follows it.
 
-# Persistence {#persist}
+# Persistence #
 
 Using the `imgnoiser.save()` function we can save an instance object to a disk file, and later, in another R session, retrieve it with the function `imgnoiser.load()`. The files saved to disk have `.imn` as name extension.
 
@@ -598,7 +580,6 @@ hvdvm.obj <- imgnoiser.load('path/to/my.object')
 # Load the object but not the package options
 hvdvm.obj <- imgnoiser.load('path/to/my.object', load.options = FALSE)
 ```
-
 
 Additionally we can save or load just the package options &mdash;all of them&mdash; with the `imgnoiser.options.save()` and `imgnoiser.options.load()` functions.
 
