@@ -1,8 +1,13 @@
-The *vvm* acronym stands for "Variance versus Mean" and refers to a technique to study and profile the noise in digital camera raw images.
+The *vvm* acronym stands for "Variance versus Mean" and refers to a
+technique to study and profile the noise in digital camera raw images.
 
-The *variance* and the *mean* of the pixel values from raw image samples at different exposition levels have a known relationship, which is useful to profile a camera sensor noise response and to compute some sensor noise performance characteristic values.
+The *variance* and the *mean* of the pixel values from raw image samples
+at different exposition levels have a known relationship, which is
+useful to profile a camera sensor noise response and to compute some
+sensor noise performance characteristic values.
 
-In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represents real (user) comments.
+In the code examples, the function output is presented prefixed by `##`,
+while a single `#` represents real (user) comments.
 
 - - - - 
 Table of Contents
@@ -18,169 +23,317 @@ Table of Contents
 
 ----
 
-# The *vvm* Technique 
+The *vvm* Technique
+===================
 
-The *variance* and the *mean* of the pixel values from raw image samples, coming from photographs of a uniformly lit plain surface, have a quadratic relationship when the *Variance* is expressed as a function of the *Mean*. 
+The *variance* and the *mean* of the pixel values from raw image
+samples, coming from photographs of a uniformly lit plain surface, have
+a quadratic relationship when the *Variance* is expressed as a function
+of the *Mean*.
 
-In this relationship, the quadratic term is caused by the PRNU (pixel response non uniformity). The PRNU term means that every sensor photosite, even when exposed to exactly the same ligh intensity, does not response exactly in the same way, producing different pixel values causing image noise.
+In this relationship, the quadratic term is caused by the PRNU (pixel
+response non uniformity). The PRNU term means that every sensor
+photosite, even when exposed to exactly the same ligh intensity, does
+not response exactly in the same way, producing different pixel values
+causing image noise.
 
-The linear term in the *Variance Versus Mean* (`vvm`) relationship is mainly caused by the *Photon Shot Noise*, and the intercept or constant term is caused by the *Read Noise*. 
+The linear term in the *Variance Versus Mean* (`vvm`) relationship is
+mainly caused by the *Photon Shot Noise*, and the intercept or constant
+term is caused by the *Read Noise*.
 
-Knowing this *Variance Versus Mean* relationship, we can build a regression between them to have a profile of the camera noise, and compute some features that characterize the noise performance of a camera sensor.
+Knowing this *Variance Versus Mean* relationship, we can build a
+regression between them to have a profile of the camera noise, and
+compute some features that characterize the noise performance of a
+camera sensor.
 
-Without the proper tools, the application of this technique is labor intensive, slow and error prone. The `vvm` class contains well suited functions to automatize the process and make it easy to apply over a large set of samples.
+Without the proper tools, the application of this technique is labor
+intensive, slow and error prone. The `vvm` class contains well suited
+functions to automatize the process and make it easy to apply over a
+large set of samples.
 
-The theoretical basis of this approach is explained in the article [*"A Simple DSLR Camera Sensor Noise Model"*](http://www.odelama.com/photo/A-Simple-DSLR-Camera-Sensor-Noise-Model/#VVM-theo), while the [*"Use of Linear Regressions to Model Camera Sensor Noise"*](http://www.odelama.com/photo/Use-of-Linear-Regressions-to-Model-Camera-Sensor-Noise/#vvm-app) describes the practical application of that model. The article [*"Handling Heteroscedastic Data from Camera Sensor Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from-Camera-Sensor-Noise/#h-solve-hetero) explains how to handle the heteroscedasticity that appear in the *Variance Versus Mean* relationship.
+The theoretical basis of this approach is explained in the article [*"A
+Simple DSLR Camera Sensor Noise
+Model"*](http://www.odelama.com/photo/A-Simple-DSLR-Camera-Sensor-Noise-Model/#VVM-theo),
+while the [*"Use of Linear Regressions to Model Camera Sensor
+Noise"*](http://www.odelama.com/photo/Use-of-Linear-Regressions-to-Model-Camera-Sensor-Noise/#vvm-app)
+describes the practical application of that model. The article
+[*"Handling Heteroscedastic Data from Camera Sensor
+Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from-Camera-Sensor-Noise/#h-solve-hetero)
+explains how to handle the heteroscedasticity that appear in the
+*Variance Versus Mean* relationship.
 
-# Input data for the *vvm* Class 
+Input data for the *vvm* Class
+==============================
 
-The input for the `vvm` class are the image sample files coming from raw photo files taken at different exposition levels. In the vignette ["collecting image samples"](collecting-image-samples.html) you will find more details about how to prepare those image samples.
+The input for the `vvm` class are the image sample files coming from raw
+photo files taken at different exposition levels. In the vignette
+["collecting image samples"](collecting-image-samples.html) you will
+find more details about how to prepare those image samples.
 
-Actually, the only image [file format allowed is FITS](http://en.wikipedia.org/wiki/FITS). This corresponds to image file names with the extension '.fit' or '.fits'. However, not matter what the file name extension is, the `vvm` class expects files with FITS format. 
+Actually, the only image [file format allowed is
+FITS](http://en.wikipedia.org/wiki/FITS). This corresponds to image file
+names with the extension '.fit' or '.fits'. However, not matter what the
+file name extension is, the `vvm` class expects files with FITS format.
 
-# Creating a *vvm* Instance 
+Creating a *vvm* Instance
+=========================
 
-To use of the `vvm` class, and in general any other classes in the package. We need first to create an instance of the class, which is done calling the `vvm$new()` function. This function name --for instance creation-- is standardized; so, every class contains this function. For example, there are the `vvm$new()` and `hvdvvm$new()` functions. 
+To use of the `vvm` class, and in general any other classes in the
+package. We need first to create an instance of the class, which is done
+calling the `vvm$new()` function. This function name --for instance
+creation-- is standardized; so, every class contains this function. For
+example, there are the `vvm$new()` and `hvdvvm$new()` functions.
 
-The return value of this `new()` function is what is called a class instance object. This way the output of the `vvm$new()` function is a `vvm` instance object. 
+The return value of this `new()` function is what is called a class
+instance object. This way the output of the `vvm$new()` function is a
+`vvm` instance object.
 
-Once we have an object of the class, we can access to the class functions and variables through that particular object. For example:
+Once we have an object of the class, we can access to the class
+functions and variables through that particular object. For example:
 
+    # Create an 'vvm' instance object and save it in the 'my.vvm.object' variable
+    my.vvm.object <- vvm.new()
+    # Starting from here we access to all the class functions and variables using the
+    # instance object:
+    my.vvm.object$digest('crop_', 40)
 
-```r
-# Create an 'vvm' instance object and save it in the 'my.vvm.object' variable
-my.vvm.object <- vvm.new()
-# Starting from here we access to all the class functions and variables using the
-# instance object:
-my.vvm.object$digest('crop_', 40)
-```
+Of course, we can create many instances, for the processing of the same
+or different image samples.
 
-Of course, we can create many instances, for the processing of the same or different image samples.
+We will create and save an instance of the `vvm` class assuming our
+image samples have the RGGB pattern for the layout of the photosites
+color filters. You can get detailed information about the `vvm$new()`
+function parameters with the command:
 
-We will create and save an instance of the `vvm` class assuming our image samples have the RGGB pattern for the layout of the photosites color filters. You can get detailed information about the `vvm$new()` function parameters with the command:
-
-
-```r
-help('vvm$new')
-```
+    help('vvm$new')
 
 We will save our instance object in the `my.vvm` variable.
 
+    my.vvm <- vvm$new(has.RGGB.pattern = TRUE)
 
-```r
-my.vvm <- vvm$new(has.RGGB.pattern = TRUE)
-```
+If we *print* this variable, we will get --in a nice style-- a list of
+its members. Those are the class members you can use, with exception of
+those whose name start with a period `.` which are meant for internal
+use only.
 
-If we *print* this variable, we will get --in a nice style-- a list of its members. Those are the class members you can use, with exception of those whose name start with a period `.` which are meant for internal use only.
+    my.vvm
+    ## <vvm>
+    ##   Public:
+    ##     .pack: function
+    ##     .unpack: function
+    ##     channel.labels: active binding
+    ##     cov.df: active binding
+    ##     digest: function
+    ##     exists.model: function
+    ##     fit.model: function
+    ##     get.model: function
+    ##     get.model.predictions: function
+    ##     initialize: function
+    ##     model.list: active binding
+    ##     plot: function
+    ##     print.model.summary: function
+    ##     remove.model: function
+    ##     var.df: active binding
 
+Notice in the above list, there are some elements with the "active
+binding" tag. We will call them object variables or just variables. We
+will explain their use along this document.
 
-```r
-my.vvm
-## <vvm>
-##   Public:
-##     .pack: function
-##     .unpack: function
-##     channel.labels: active binding
-##     cov.df: active binding
-##     digest: function
-##     exists.model: function
-##     fit.model: function
-##     get.model: function
-##     get.model.predictions: function
-##     initialize: function
-##     model.list: active binding
-##     plot: function
-##     print.model.summary: function
-##     remove.model: function
-##     var.df: active binding
-```
+Digesting the Image Samples
+===========================
 
-Notice in the above list, there are some elements with the "active binding" tag. We will call them object variables or just variables. We will explain their use along this document.
+The function that reads and process the image samples in the `vvm` class
+is called `digest()`. We must feed that function with a sequence of
+image samples, prepared as described in the section [*"Input data for
+the *vvm\* Procedure"\*](#vvm-input).
 
-# Digesting the Image Samples 
-
-The function that reads and process the image samples in the `vvm` class is called `digest()`. We must feed that function with a sequence of image samples, prepared as described in the section [*"Input data for the *vvm* Procedure"*](#vvm-input).
-
-For this example, we have 240 image samples named {`crop_1.fit`, `crop_2.fit`, ... `crop_240.fit`} in a folder called 'samples'. The image file names have the following name pattern:
+For this example, we have 240 image samples named {`crop_1.fit`,
+`crop_2.fit`, ... `crop_240.fit`} in a folder called 'samples'. The
+image file names have the following name pattern:
 
     <image file name prefix><image counter>.<file name extension>
             crop_                 25       .       fit
 
-The `vvm$digest()` function will receive those file name pattern components as call arguments. 
+The `vvm$digest()` function will receive those file name pattern
+components as call arguments.
 
-The file name sequence must not contain gaps, there must not be a missing file in the sequence. If you have a sequence of file names with gaps or just with names not following at all this pattern, you can call `vvm$digest()` function using as argument a vector containing those file names.
+The file name sequence must not contain gaps, there must not be a
+missing file in the sequence. If you have a sequence of file names with
+gaps or just with names not following at all this pattern, you can call
+`vvm$digest()` function using as argument a vector containing those file
+names.
 
-When the `show.progress` option is `TRUE` --as it is by default-- a progress bar will appear showing you how much of the process was already done. If that option is `FALSE`, as we will use for this example, at the end of the processing, the function will print a message about how many image samples were processed.
+When the `show.progress` option is `TRUE` --as it is by default-- a
+progress bar will appear showing you how much of the process was already
+done. If that option is `FALSE`, as we will use for this example, at the
+end of the processing, the function will print a message about how many
+image samples were processed.
 
+    # Turn off the progress bar
+    imgnoiser.option('show.progress', FALSE)
+    # The image files are in the './samples/' folder
+    my.vvm$digest('crop_', 240, './samples/')
+    ## 240 image samples were successfully processed.
 
-```r
-# Turn off the progress bar
-imgnoiser.option('show.progress', FALSE)
-# The image files are in the './samples/' folder
-my.vvm$digest('crop_', 240, './samples/')
-## 240 image samples were successfully processed.
-```
+Getting the Computed Values
+===========================
 
-# Getting the Computed Values 
+The `vvm$digest()` function computes and saves *variance* and
+*covariance* information from the photosites values in the image
+samples.
 
-The `vvm$digest()` function computes and saves *variance* and *covariance* information from the photosites values in the image samples. 
+Variance Result
+---------------
 
-## Variance Result
+We can get the resulting *variance* reading the `vvm$var.df` variable.
 
-We can get the resulting *variance* reading the `vvm$var.df` variable. 
+    # Get the computed variance
+    head(my.vvm$var.df)
 
-```r
-# Get the computed variance
-head(my.vvm$var.df)
-```
-|    pict    |  channel  |  mean  |  var  |
-|:----------:|:---------:|-------:|------:|
-| crop_1.fit |    Red    |  6733  | 3838  |
-| crop_1.fit |  Green R  | 14967  | 7394  |
-| crop_1.fit |  Green B  | 15018  | 7472  |
-| crop_1.fit |   Blue    | 12258  | 6801  |
-| crop_1.fit | Green Avg | 14992  | 7639  |
-| crop_2.fit |    Red    |  6590  | 3450  |
+<table>
+<caption><strong>Variance and Mean results</strong></caption>
+<thead>
+<tr class="header">
+<th align="center">pict</th>
+<th align="center">channel</th>
+<th align="center">mean</th>
+<th align="center">var</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">crop_1.fit</td>
+<td align="center">Red</td>
+<td align="center">6733</td>
+<td align="center">3838</td>
+</tr>
+<tr class="even">
+<td align="center">crop_1.fit</td>
+<td align="center">Green R</td>
+<td align="center">14967</td>
+<td align="center">7394</td>
+</tr>
+<tr class="odd">
+<td align="center">crop_1.fit</td>
+<td align="center">Green B</td>
+<td align="center">15018</td>
+<td align="center">7472</td>
+</tr>
+<tr class="even">
+<td align="center">crop_1.fit</td>
+<td align="center">Blue</td>
+<td align="center">12258</td>
+<td align="center">6801</td>
+</tr>
+<tr class="odd">
+<td align="center">crop_1.fit</td>
+<td align="center">Green Avg</td>
+<td align="center">14992</td>
+<td align="center">7639</td>
+</tr>
+<tr class="even">
+<td align="center">crop_2.fit</td>
+<td align="center">Red</td>
+<td align="center">6590</td>
+<td align="center">3450</td>
+</tr>
+</tbody>
+</table>
 
 The `pict`column shows the name of the image sample file.
 
-Notice by the `channel` factor how the procedure has computed independently the `mean` and `var` variables for each of the channels in each pair of samples. There is also data for a *synthetic* "green average" channel, with label `Green Avg`. 
+Notice by the `channel` factor how the procedure has computed
+independently the `mean` and `var` variables for each of the channels in
+each pair of samples. There is also data for a *synthetic* "green
+average" channel, with label `Green Avg`.
 
-This is a convenience channel averaging both green channels: the `mean` of this *synthetic* channel is the mean of the average pixel value considering both green channels as a single whole, and the `var` is the variance of both green channels --also-- computed as a single whole. 
+This is a convenience channel averaging both green channels: the `mean`
+of this *synthetic* channel is the mean of the average pixel value
+considering both green channels as a single whole, and the `var` is the
+variance of both green channels --also-- computed as a single whole.
 
-Now we can plot the data showing the relationship between the `var` and the `mean` variables for each `channel`. 
+Now we can plot the data showing the relationship between the `var` and
+the `mean` variables for each `channel`.
 
-```r
-# Plot the data in the standard model
-my.vvm$plot()
-```
+    # Plot the data in the standard model
+    my.vvm$plot()
 
-![standard model](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/vvm-introduction_files/figure-html/unnamed-chunk-10-1.png)
+<img src="vvm-introduction_files/figure-markdown_strict/unnamed-chunk-10-1.png" title="" alt="" style="display: block; margin: auto;" />
 
-You can notice a slight quadratic pattern in the plot showing the relationship between the pixel variance and mean. We will see later the use of the plot function in more detail.
+You can notice a slight quadratic pattern in the plot showing the
+relationship between the pixel variance and mean. We will see later the
+use of the plot function in more detail.
 
-## Covariance Result 
+Covariance Result
+-----------------
 
-The `vvm$digest()` function also computes the *covariance* between each pair of channels in the image samples. We get that *covariance* data reading the `vvm$cov.df` variable.
+The `vvm$digest()` function also computes the *covariance* between each
+pair of channels in the image samples. We get that *covariance* data
+reading the `vvm$cov.df` variable.
 
-In the following data frame, the columns `chan.a` and `chan.b` show the channels whose *covariance* is shown in the `cov` column. All the other columns have the same meaning as in the *variance* data in the `vvm$var.df` variable we saw above.
+In the following data frame, the columns `chan.a` and `chan.b` show the
+channels whose *covariance* is shown in the `cov` column. All the other
+columns have the same meaning as in the *variance* data in the
+`vvm$var.df` variable we saw above.
 
-```r
-# Get the computed covariance
-head(my.vvm$cov.df)
-```
-|    pict    |  chan.a  |  chan.b   |  cov  |
-|:----------:|:--------:|:---------:|------:|
-| crop_1.fit |   Red    |  Green R  | 147.6 |
-| crop_1.fit |   Red    |  Green B  | 326.5 |
-| crop_1.fit |   Red    |   Blue    | -178  |
-| crop_1.fit |   Red    | Green Avg |  237  |
-| crop_1.fit | Green R  |  Green B  |  206  |
-| crop_1.fit | Green R  |   Blue    | 662.6 |
+    # Get the computed covariance
+    head(my.vvm$cov.df)
 
-# Other *vvm* functions 
+<table>
+<caption><strong>Covariance result</strong></caption>
+<thead>
+<tr class="header">
+<th align="center">pict</th>
+<th align="center">chan.a</th>
+<th align="center">chan.b</th>
+<th align="center">cov</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">crop_1.fit</td>
+<td align="center">Red</td>
+<td align="center">Green R</td>
+<td align="center">147.6</td>
+</tr>
+<tr class="even">
+<td align="center">crop_1.fit</td>
+<td align="center">Red</td>
+<td align="center">Green B</td>
+<td align="center">326.5</td>
+</tr>
+<tr class="odd">
+<td align="center">crop_1.fit</td>
+<td align="center">Red</td>
+<td align="center">Blue</td>
+<td align="center">-178.0</td>
+</tr>
+<tr class="even">
+<td align="center">crop_1.fit</td>
+<td align="center">Red</td>
+<td align="center">Green Avg</td>
+<td align="center">237.0</td>
+</tr>
+<tr class="odd">
+<td align="center">crop_1.fit</td>
+<td align="center">Green R</td>
+<td align="center">Green B</td>
+<td align="center">206.0</td>
+</tr>
+<tr class="even">
+<td align="center">crop_1.fit</td>
+<td align="center">Green R</td>
+<td align="center">Blue</td>
+<td align="center">662.6</td>
+</tr>
+</tbody>
+</table>
 
-There are more `vvm` class functions you can call from your class object, they are introduced in the [*"hvdvm and vvm Class Usage"* vignette](hvdvm-and-vvm-usage.html).
+Other *vvm* functions
+=====================
 
+There are more `vvm` class functions you can call from your class
+object, they are introduced in the [*"hvdvm and vvm Class Usage"*
+vignette](hvdvm-and-vvm-usage.html).
 
-&rArr;&lArr;
+⇒⇐
