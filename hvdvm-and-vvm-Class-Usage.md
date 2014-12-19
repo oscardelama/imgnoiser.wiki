@@ -220,13 +220,13 @@ data.frame('pred.bot' = pred.ranges[,1], 'pred.top' = pred.ranges[,2],
            'src.bot'  = src.ranges[,1],  'src.top'  = src.ranges[,2])
 ```
 
-             pred.bot   pred.top   src.bot   src.top
-----------  ---------  ---------  --------  --------
-Red             15.58       6733     15.58      6733
-Green R         36.35      14967     36.35     14967
-Green B         35.49      15018     35.49     15018
-Blue            28.12      12258     28.12     12258
-Green Avg       35.92      14992     35.92     14992
+|     &nbsp;      |  pred.bot  |  pred.top  |  src.bot  |  src.top  |
+|:---------------:|-----------:|-----------:|----------:|----------:|
+|     **Red**     |   15.58    |    6733    |   15.58   |   6733    |
+|   **Green R**   |   36.35    |   14967    |   36.35   |   14967   |
+|   **Green B**   |   35.49    |   15018    |   35.49   |   15018   |
+|    **Blue**     |   28.12    |   12258    |   28.12   |   12258   |
+|  **Green Avg**  |   35.92    |   14992    |   35.92   |   14992   |
 
 There are 30 predictions per channel in this function results. When possible, 20 of them are equally spaced in the range of the predictor source data, plus 10 of them logarithmic equally spaced in that range. If that is not possible because there are zero or negative values in the predictor source range, there will be 30 equally spaced predictor values per channel. This makes this predicted data suitable for a nice plotting, which we will do later.
 
@@ -241,14 +241,14 @@ my.obj$get.model.predictions('weighted')
 
 Table: **Model predictions: Weighted**
 
-   mean       var   channel   sderr        lcl       ucl
--------  --------  --------  --------  -------  --------
-  15.58     9.026       Red   0.1408      8.75     9.302
-  27.05    14.216       Red   0.1243     13.97    14.460
-  46.97    23.235       Red   0.1134     23.01    23.457
-  81.55    38.915       Red   0.1511     38.62    39.211
- 141.59    66.202       Red   0.2842     65.65    66.759
- 245.82   113.773       Red   0.5383    112.72   114.829
+|  mean  |  var  |  channel  |  sderr  |  lcl  |  ucl  |
+|-------:|------:|:---------:|--------:|------:|------:|
+| 15.58  | 9.026 |    Red    | 0.1408  | 8.75  | 9.302 |
+| 27.05  | 14.22 |    Red    | 0.1243  | 13.97 | 14.46 |
+| 46.97  | 23.24 |    Red    | 0.1134  | 23.01 | 23.46 |
+| 81.55  | 38.91 |    Red    | 0.1511  | 38.62 | 39.21 |
+| 141.6  | 66.2  |    Red    | 0.2842  | 65.65 | 66.76 |
+| 245.8  | 113.8 |    Red    | 0.5383  | 112.7 | 114.8 |
 
 ## Model Summary
 
