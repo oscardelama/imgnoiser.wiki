@@ -4,6 +4,9 @@ This vignette describes the functionality in the *hvdvm* and the *vvm* classes w
 
 In the examples, instead of the `my.hvdvm` or the `my.vvm` object ---when possible--- we will use `my.obj` to represent an object that can be instance of `hvdvm` or the `vvm` class.
 
+In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represents real (user) comments.
+
+
 - - - - 
 Table of Contents
 -----------------
