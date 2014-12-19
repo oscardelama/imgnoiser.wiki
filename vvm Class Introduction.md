@@ -125,27 +125,22 @@ my.vvm$digest('crop_', 240, './samples/')
 
 The `vvm$digest()` function computes and saves *variance* and *covariance* information from the photosites values in the image samples. 
 
-## Variance Result {#var}
+## Variance Result
 
 We can get the resulting *variance* reading the `vvm$var.df` variable. 
-
 
 ```r
 # Get the computed variance
 head(my.vvm$var.df)
 ```
-
-
-```
 |    pict    |  channel  |  mean  |  var  |
-|:----------:|:---------:|:------:|:-----:|
+|:----------:|:---------:|-------:|------:|
 | crop_1.fit |    Red    |  6733  | 3838  |
 | crop_1.fit |  Green R  | 14967  | 7394  |
 | crop_1.fit |  Green B  | 15018  | 7472  |
 | crop_1.fit |   Blue    | 12258  | 6801  |
 | crop_1.fit | Green Avg | 14992  | 7639  |
 | crop_2.fit |    Red    |  6590  | 3450  |
-```
 
 The `pict`column shows the name of the image sample file.
 
@@ -174,17 +169,14 @@ In the following data frame, the columns `chan.a` and `chan.b` show the channels
 # Get the computed covariance
 head(my.vvm$cov.df)
 ```
-
-```  
 |    pict    |  chan.a  |  chan.b   |  cov  |
-|:----------:|:--------:|:---------:|:-----:|
+|:----------:|:--------:|:---------:|------:|
 | crop_1.fit |   Red    |  Green R  | 147.6 |
 | crop_1.fit |   Red    |  Green B  | 326.5 |
 | crop_1.fit |   Red    |   Blue    | -178  |
 | crop_1.fit |   Red    | Green Avg |  237  |
 | crop_1.fit | Green R  |  Green B  |  206  |
 | crop_1.fit | Green R  |   Blue    | 662.6 |
-```
 
 # Other *vvm* functions 
 
