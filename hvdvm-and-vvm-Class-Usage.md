@@ -1,5 +1,3 @@
-# *hvdvm* and *vvm* Class Usage
- 
 The `hvdvm` and the `vvm` classes process the raw image samples in different way, and correspondingly their output must be interpreted in different way. From the point of view of these classes implementation, this mean they have very different `digest()` function and the data in their `var.df` and `cov.df` variables have different meanings. However, from an operational point of view, everything else in these classes works in the same way and with the same semantics. Of course, everything derived from their data, as plot or a fitted models must be interpreted considering the nature of their data.
 
 This vignette describes the functionality in the *hvdvm* and the *vvm* classes with the same behaviour. Before to read this vignette we encourage you to read first the  [*"hvdvm class usage"*](hvdvm-introduction.html) or the [*"vvm class usage"*](vvm-introduction.html) vignette, because this one is the follow up of both of them.
@@ -23,12 +21,11 @@ Table of Contents
 
 ----
 
-# Getting Help about a Class Components #
+# Getting Help about a Class Components
 
 In the following sections we will focus on the concepts and general workflow using the `hvdvm` or the `vvm` class. If you want more complete information about technical details, as which parameters are available for a given function, please use the R help system. In this section we will see how to get help about those  classes components.
 
 To get the documentation of the `new()` function in the class `hvdvm`, one would expect the use of either of the following equivalent R commands:
-
 
 ```r
 ?hvdvm$new
@@ -69,20 +66,17 @@ The components whose name start with a period `.` are intended for internal use 
 
 Now, if ---for example--- you want to know more detail about the `fit.model()` function, in the above list, &mdash;as we saw above&mdash; you can use:
 
-
 ```r
 help('vvm$fit.model')
 ```
 
 If you don't have a class instance, you can easily get an overview of the `hvdvm` class components, with the following command.
 
-
 ```r
 ?hvdvm.class
 ```
 
 You will get a list of the class functions with links to more detailed documentation of the `hvdvm` class components. The same applies to the `vvm` class.
-
 
 ```
 # Warning in imgnoiser.load("../data-raw/my.hvdvm"): The
@@ -91,14 +85,14 @@ You will get a list of the class functions with links to more detailed documenta
 # "../data-raw/my.vvm.imn" file doe not contain the package options.
 ```
 
-# Introduction to Model Fitting # 
+# Introduction to Model Fitting 
 
 The concept of model in the `imgnoiser` package involves two concepts:
 
 1. *Model Data*: The specific data which will be used as the observations over which we want to fit a model.
 2. *Model Family*: The mathematical model we want to fit over the data mentioned in the previous point. 
 
-## Model Data Source ## 
+## Model Data Source 
 
 Actually, only one data source exists by default and its called the standard data model and its named `std.var`. This model comes from the *variance* result we got after calling to the `hvdvm$digest()` function. More precisely, the `std.var` data model contains part of the data we get reading the `my.obj$var.df` variable. In this standard model, `mean` is the predictor variable (x) and `var` is the predicted one; and this pair of (x, y) observations are grouped by `channel`.
 
@@ -108,7 +102,7 @@ When a function requires, as an argument (`model.data.name`), the name of a data
 
 Unless you provide more models, leave the default value for those `model.data.name` arguments, as we will do in the following examples.
 
-## Model Family ## 
+## Model Family 
 
 We can choose, among different statistical models, the one that we want to fit to the data source. We group those models by the R function that actually makes the fitting. 
 
@@ -124,10 +118,9 @@ When a function requires as an argument a model family, it will use by default t
 
 You can add more fitting function at your taste by changing the `fit.model.family` option value.
 
-# Fitting a Model # {#model-fit}
+# Fitting a Model 
 
 We can start using a simple (OLS: ordinary least squares) line fitting. To this effect we will leave the default value for all the `hvdvm$fit.model()` function arguments:
-
 
 ```r
 # Fit the default 'lm' model and save it with the default 'standard' name.
@@ -163,7 +156,7 @@ my.object$fit.model(model.name = 'weighted', model.family = 'lmrob', weights=1/m
 
 Notice how we specify the `weights` argument for the `lmrob` function using the variable names in our model. All the parameters that don't correspond to the `my.obj$fit.model()` function are passed directly to the fitting function. This allows the use any and every parameter available for them.
 
-## Model Predictions ##
+## Model Predictions 
 
 We can get the predictions from the `standard` model we just fit, by calling the `my.obj$get.model.predictions()` function with the default arguments:
 
@@ -177,7 +170,7 @@ head(preds)
 Table: **Model predictions: lm**
 
    mean |    var | channel | sderr |     lcl |    ucl
-------- |------- |-------- |-------| ------- |-------
+-------:|-------:|:-------:|------:| -------:|------:
   15.58 |  12.03 |     Red | 3.40  |    5.36 |  18.71
   27.05 |  17.13 |     Red | 3.37  |   10.52 |  23.73
   46.97 |  25.98 |     Red | 3.31  |   19.48 |  32.47
@@ -207,7 +200,7 @@ head(preds)
 Table: **Customized Confidence Limits**
 
    mean |    var | channel | sderr  |    lcl |    ucl
-------- |------- |-------- |------- |------- |-------
+-------:|-------:|:-------:|-------:|-------:|-------:
   15.58 |  12.03 |     Red | 3.40   |   3.52 |  20.54
   27.05 |  17.13 |     Red | 3.37   |   8.70 |  25.55
   46.97 |  25.98 |     Red | 3.31   |  17.69 |  34.26
@@ -216,9 +209,6 @@ Table: **Customized Confidence Limits**
  245.82 | 114.92 |     Red | 2.92   | 107.63 | 122.21
 
 This model predictions span the complete range of predictor values in the original data source:
-
-
-
 
 ```r
 # Get the predictor range from predictions
@@ -260,7 +250,7 @@ Table: **Model predictions: Weighted**
  141.59    66.202       Red   0.2842     65.65    66.759
  245.82   113.773       Red   0.5383    112.72   114.829
 
-## Model Summary ## 
+## Model Summary
 
 To get the model summary, we call the `my.obj$print.model.summary()` function. 
 
@@ -406,7 +396,7 @@ my.obj$print.model.summary('weighted', select='Blue')
 
 This function calls the `base::summary()` function corresponding to the model family used for the model fitting. Those functions accepts other parameters you can also specify when calling to the `my.obj$print.model.summary()` function.
 
-## Model Objects ## 
+## Model Objects 
 
 The R functions that actually fit the models, like `lm()` or `lmrob()`, return an object which can be used in other R functions supporting them.  
 
@@ -508,7 +498,7 @@ my.obj$exists.model('standard')
 # [1] FALSE
 ```
 
-# Plotting # 
+# Plotting 
 
 There is nothing like a good plot to let the data speak by itself, showing us its features, validating our assumptions or raising new questions.
 
@@ -561,7 +551,7 @@ shared.legend(std.plot
 
 Now we can clearly notice how the OLS linear regression, misses the data trend close to the origin, while the weighted one correctly follows it.
 
-# Persistence #
+# Persistence 
 
 Using the `imgnoiser.save()` function we can save an instance object to a disk file, and later, in another R session, retrieve it with the function `imgnoiser.load()`. The files saved to disk have `.imn` as name extension.
 
