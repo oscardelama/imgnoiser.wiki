@@ -258,7 +258,7 @@ the `mean` variables for each `channel`.
     # Plot the data in the standard model
     my.vvm$plot()
 
-<img src="vvm-introduction_files/figure-markdown_strict/unnamed-chunk-10-1.png" title="" alt="" style="display: block; margin: auto;" />
+![the standard model](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/vvm-introduction_files/figure-markdown_strict/unnamed-chunk-10-1.png)
 
 You can notice a slight quadratic pattern in the plot showing the
 relationship between the pixel variance and mean. We will see later the
