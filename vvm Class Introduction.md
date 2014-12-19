@@ -7,14 +7,14 @@ In the code examples, the function output is prefixed by `##`, single `#` repres
 - - - - 
 Table of Contents
 -----------------
-- [The *vvm* Technique](#The vvm Technique)
-- [Input Data for the *vvm* Class](#Input-data-for-the-vvm-Class)
-- [Creating a *vvm* Instance](#Creating-a-vvm-Instance)
-- [Digesting the Image Samples](#Digesting-the-Image-Samples)
-- [Getting the Computed Values](#Getting-the-Computed-Values)
-    * [Variance Result](#Variance-Result)
-    * [Covariance Result](#Covariance-Result)
-- [Other *vvm* functions](#Other-vvm-functions)
+- [The *vvm* Technique](#the-vvm-technique)
+- [Input Data for the *vvm* Class](#input-data-for-the-vvm-class)
+- [Creating a *vvm* Instance](#creating-a-vvm-instance)
+- [Digesting the Image Samples](#digesting-the-image-samples)
+- [Getting the Computed Values](#getting-the-computed-values)
+    * [Variance Result](#variance-result)
+    * [Covariance Result](#covariance-result)
+- [Other *vvm* functions](#other-vvm-functions)
 
 ----
 
