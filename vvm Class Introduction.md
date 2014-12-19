@@ -2,7 +2,7 @@ The *vvm* acronym stands for "Variance versus Mean" and refers to a technique to
 
 The *variance* and the *mean* of the pixel values from raw image samples at different exposition levels have a known relationship, which is useful to profile a camera sensor noise response and to compute some sensor noise performance characteristic values.
 
-In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represent real (user) comments.
+In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represents real (user) comments.
 
 - - - - 
 Table of Contents
