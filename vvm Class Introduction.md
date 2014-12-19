@@ -155,7 +155,7 @@ Now we can plot the data showing the relationship between the `var` and the `mea
 my.vvm$plot()
 ```
 
-<img src="vvm-introduction_files/figure-html/unnamed-chunk-10-1.png" title="" alt="" style="display: block; margin: auto;" />
+![standard model](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/vvm-introduction_files/figure-html/unnamed-chunk-10-1.png)
 
 You can notice a slight quadratic pattern in the plot showing the relationship between the pixel variance and mean. We will see later the use of the plot function in more detail.
 
