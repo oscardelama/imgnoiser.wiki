@@ -372,7 +372,7 @@ the original data source:
                'src.bot'  = src.ranges[,1],  'src.top'  = src.ranges[,2])
 
 <table>
-<caption>Predictor vs Sourde data ranges</caption>
+<caption><strong>Predictor vs Source data ranges</strong></caption>
 <thead>
 <tr class="header">
 <th align="left"></th>
@@ -693,7 +693,7 @@ predictions.
     preds <- data.frame(preds.mean, var=preds.var)
 
 <table>
-<caption><strong>Customized Model predictions</strong></caption>
+<caption><strong>Customized Model Predictions</strong></caption>
 <thead>
 <tr class="header">
 <th align="center">mean</th>
