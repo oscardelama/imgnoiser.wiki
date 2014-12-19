@@ -512,7 +512,7 @@ my.obj$fit.model()
 my.obj$plot(model.name = TRUE)
 ```
 
-![](hvdvm-and-vvm-usage_files/figure-html/unnamed-chunk-33-1.png) 
+![HalfVarDelta vs mean](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/hvdvm-and-vvm-usage_files/figure-html/unnamed-chunk-33-1.png) 
 
 For the `model.name` parameter, instead of TRUE, you can use the name of the fitted model you want to plot.
 
@@ -539,12 +539,12 @@ weighted.plot <- my.obj$plot(model.name='weighted', print=FALSE,
 # Use both plot objects for detailed customization.
 shared.legend(std.plot
              ,weighted.plot
-             ,'Two plots sharing title, y lable and legend'
+             ,'Two plots sharing title, y label and legend'
              ,'Variance (ADU^2)'
              )
 ```
 
-![](hvdvm-and-vvm-usage_files/figure-html/unnamed-chunk-35-1.png) 
+![Two plots sharing title, y label and legend](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/hvdvm-and-vvm-usage_files/figure-html/unnamed-chunk-35-1.png) 
 
 Now we can clearly notice how the OLS linear regression, misses the data trend close to the origin, while the weighted one correctly follows it.
 
