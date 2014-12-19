@@ -4,17 +4,19 @@ The *variance* and the *mean* of the pixel values from raw image samples at diff
 
 In the code examples, the function output is prefixed by `##`, single `#` represent real (user) comments.
 
-<div id="TOC">
-<div class="toctitle">Table of Contents </div>
+- - - - 
+Table of Contents
+-----------------
 - [The *vvm* Technique](#The vvm Technique)
-- [Input Data for the *vvm* Class](#Input data for the vvm Class)
-- [Creating a *vvm* Instance](#Creating a vvm Instance)
-- [Digesting the Image Samples](#Digesting the Image Samples)
-- [Getting the Computed Values](#Getting the Computed Values)
-    * [Variance Result](#Variance Result)
-    * [Covariance Result](#Covariance Result)
-- [Other *vvm* functions](#Other vvm functions)
-</div>
+- [Input Data for the *vvm* Class](#Input-data-for-the-vvm-Class)
+- [Creating a *vvm* Instance](#Creating-a-vvm-Instance)
+- [Digesting the Image Samples](#Digesting-the-Image-Samples)
+- [Getting the Computed Values](#Getting-the-Computed-Values)
+    * [Variance Result](#Variance-Result)
+    * [Covariance Result](#Covariance-Result)
+- [Other *vvm* functions](#Other-vvm-functions)
+
+----
 
 # The *vvm* Technique 
 
