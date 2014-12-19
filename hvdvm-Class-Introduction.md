@@ -36,6 +36,8 @@ Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from
 explains how to handle the heteroscedasticity that appear in the data
 computed by the `hvdvm` and `vvm` class.
 
+In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represents real (user) comments.
+
 - - - - 
 Table of Contents
 -----------------
