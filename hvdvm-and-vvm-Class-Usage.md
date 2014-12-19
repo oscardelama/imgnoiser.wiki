@@ -429,14 +429,14 @@ preds <- data.frame(preds.mean, var=preds.var)
 
 Table: **Customized Model predictions**
 
- mean     var
------  ------
- 1000   497.2
- 1100   548.3
- 1200   599.4
- 1300   650.5
- 1400   701.7
- 1500   753.0
+|  mean  |  var  |
+|-------:|------:|
+|  1000  | 497.2 |
+|  1100  | 548.3 |
+|  1200  | 599.4 |
+|  1300  | 650.5 |
+|  1400  | 701.7 |
+|  1500  |  753  |
 
 The `my.obj$get.model()` function has a `select` parameter to get a list with only selected models, i.e. for specific channels. We can select the channel by label or by index. For example, we will use the `confint()` function, to get the confidence intervals for the coefficients in the regression for the `Red` channel.
 
@@ -447,15 +447,14 @@ models <- my.obj$get.model(select='Red')
 confint(models[[1]])
 ```
 
-                2.5 %    97.5 %
-------------  -------  --------
-(Intercept)    6.5554   12.5893
-mean           0.4286    0.4321
+|      &nbsp;       |  2.5 %  |  97.5 %  |
+|:-----------------:|:-------:|:--------:|
+|  **(Intercept)**  |  6.555  |  12.59   |
+|     **mean**      | 0.4286  |  0.4321  |
 
-## List, Query and Remove Fitted Models ## {#lqrem}
+## List, Query and Remove Fitted Models 
 
 The `hvdvm$model.list` variable provides a list with the models already fitted.
-
 
 ```r
 # List the models fitted so far.
@@ -469,7 +468,6 @@ my.obj$model.list
 
 The `my.obj$exists.model` function help us to find out if a particular model exists.
 
-
 ```r
 # We have a model named 'weighted'
 my.obj$exists.model('weighted')
@@ -482,7 +480,6 @@ my.obj$exists.model('log-log')
 ```
 
 To remove a model, we call the, `my.obj$remove.model()` function. In this case, for security reasons, there is no default name, you must be specify it.
-
 
 ```r
 # We have a model named 'standard' ...
