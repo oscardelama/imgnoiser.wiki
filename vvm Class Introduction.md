@@ -70,10 +70,10 @@ photo files taken at different exposition levels. In the vignette
 ["collecting image samples"](collecting-image-samples.html) you will
 find more details about how to prepare those image samples.
 
-Actually, the only image [file format allowed is
-FITS](http://en.wikipedia.org/wiki/FITS). This corresponds to image file
-names with the extension '.fit' or '.fits'. However, not matter what the
-file name extension is, the `vvm` class expects files with FITS format.
+The supported file name extensions are '.fit' or '.fits' for the 
+\href{http://fits.gsfc.nasa.gov/}{'FITS'} format or '.pgm' for the 
+\href{http://netpbm.sourceforge.net/doc/pgm.html}{'PGM'} format. 
+The letter case is irrelevant for the file name extension.
 
 Creating a *vvm* Instance
 =========================
