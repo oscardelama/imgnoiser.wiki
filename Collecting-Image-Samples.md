@@ -134,19 +134,16 @@ extension, which is expected by the classes in the `imgnoiser` package.
 For example, the common prefix can be `crop_` and if we feeded `Iris`
 with 245 photos, we will get the sample files named as `"crop_1.fit"`,
 `"crop_2.fit"` up to `"crop_245.fit"`. Please take into account the
-`imgnoiser` classes expects this sequence without a gap. So, if for any
-reason, you decided to exclude (and deleted) one or more crop files, to
-avoid the gap in the naming sequence you will have to delete all the
-crops and re-process the remaining raw files again with Iris software.
+`imgnoiser` classes expects this sequence without a gap.
 
 The `Iris` software saves the crops with the `.fit` extension name and
 those files has the [`FITS` format](http://en.wikipedia.org/wiki/FITS).
-Nevertheless, other software, when saving files with the `FITS` format
-use the `.fits` extension name. In the case when a function in the
-`imgnoiser` package must guess the file extension name, will look for
-files with the `.fit` name extension and if not found will try with the
-`.fits` one. However all the samples must have the same extension,
-either `.fit` or `.fits`.
+Nevertheless, other software, when saving files with the `FITS` format 
+use the `.fits` extension name. However, both (i.e. `.fit` and `.fits`) 
+are supported; also the 
+[`PGM` format](http://en.wikipedia.org/wiki/Netpbm_format) with the 
+`.pgm` name extension is supported. The case is irrelevant for the file 
+name extensions.
 
 Preparing the samples with *Dcraw* and *ImageMagick*
 ====================================================
