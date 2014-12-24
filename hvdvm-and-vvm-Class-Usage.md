@@ -47,7 +47,7 @@ style made for the development of the `imgnoiser` package is rather new
 and the R help system is not ready for them yet. To call the help
 documentation, use the second way as in `help('hvdvm$new')`.
 
-If you don't recall which functions are available in a class isntance,
+If you don't recall which functions are available in a class instance,
 just "print"" it and you will get a list of the class members.
 
     my.vvm <- vvm$new()
