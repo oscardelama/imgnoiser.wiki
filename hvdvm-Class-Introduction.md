@@ -82,7 +82,9 @@ set of samples.
 Input Data for the *hvdvm* Class
 ================================
 
-We need a set of image file samples, with the `.fit` format, from shots
+We need a set of image file samples, with the 
+[`FITS`](http://fits.gsfc.nasa.gov/) or the 
+[`PGM`](http://netpbm.sourceforge.net/doc/pgm.html) format, from shots
 taken to a uniformly lit flat plain surface. The vignette [*Collecting
 Image Samples"*](collecting-samples.html) contains a thorough
 explanation about how to get those image samples.
