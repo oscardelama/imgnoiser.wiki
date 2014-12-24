@@ -189,19 +189,7 @@ After the execution of this command, instead of the big file from
 `Dcraw`, we will have one with the same name but with smaller size (3
 KB), containing only our area of interest.
 
-There is a `pixmap` R package which can be used to read `.pgm` files, so
-the steps above would be enough to load the sample image on R and
-`imgnoiser` might be extended to process that kind of file. However, the
-`pixmap` package has a glitch and doesn't read correctly 16-bit image
-files. For that reason only, we must convert, with the *ImageMagick*
-`convert` program, the `.pgm` file to the `.fits` format, as in the
-following example:
-
-    convert -depth 16 MyPhoto.pgm  MyPhoto.fits
-
 Now we have a sample file which can be processed by `imgnoiser` classes.
-Probably in the future, we will automatize this procedure with a
-function in this package.
 
 Sample Borders and Channel Identification
 =========================================
