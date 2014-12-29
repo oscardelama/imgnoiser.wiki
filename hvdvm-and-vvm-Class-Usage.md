@@ -833,7 +833,7 @@ As we already saw, this is the one with the same name as the
     # Plot the 'standard' model
     my.obj$plot(model.name = TRUE)
 
-![the 'standard' model](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/hvdvm-and-vvm-usage_files/figure-markdown_strict/unnamed-chunk-35-1.png)
+![the 'standard' model](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-and-vvm-usage/img-1.png)
 
 For the `model.name` parameter, instead of TRUE, you can use the name of
 the fitted model you want to plot.
@@ -889,7 +889,7 @@ same title, `y` axis label and legend.
                  ,'Variance (ADU^2)'
                  )
 
-![Two plots sharing title, y label and legend](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/hvdvm-and-vvm-usage_files/figure-markdown_strict/unnamed-chunk-37-1.png)
+![Two plots sharing title, y label and legend](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-and-vvm-usage/img-2.png)
 
 Now we can clearly notice how the OLS linear regression, misses the data
 trend close to the origin, while the weighted one correctly follows it.
@@ -934,4 +934,4 @@ It is not required to specify the extension in the file names, if
 actually it is not `.imn`, that extension will be appended to the given
 file name.
 
-⇒⇐
+&crarr;
