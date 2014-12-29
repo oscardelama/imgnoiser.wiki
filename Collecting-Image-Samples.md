@@ -263,3 +263,5 @@ row or the green channel in the blue row, for example as `Green B` and
 green channels, in such cases, that *synthetic green average channel*,
 by default, is labeled as `avg green`, but you will also have the chance
 to name it in the way you want.
+
+&crarr;
