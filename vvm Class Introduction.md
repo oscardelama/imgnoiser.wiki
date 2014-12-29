@@ -71,8 +71,8 @@ photo files taken at different exposition levels. In the vignette
 find more details about how to prepare those image samples.
 
 The supported file name extensions are '.fit' or '.fits' for the 
-\href{http://fits.gsfc.nasa.gov/}{'FITS'} format or '.pgm' for the 
-\href{http://netpbm.sourceforge.net/doc/pgm.html}{'PGM'} format. 
+['FITS'](href{http://fits.gsfc.nasa.gov/) format or '.pgm' for the 
+['PGM'](http://netpbm.sourceforge.net/doc/pgm.html) format. 
 The letter case is irrelevant for the file name extension.
 
 Creating a *vvm* Instance
