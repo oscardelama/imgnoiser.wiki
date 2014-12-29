@@ -78,7 +78,7 @@ just "print"" it and you will get a list of the class members.
 The components whose name start with a period `.` are intended for
 internal use only, please just ignore them.
 
-Now, if ---for example--- you want to know more detail about the
+Now, if —for example— you want to know more detail about the
 `fit.model()` function, in the above list, —as we saw above— you can
 use:
 
@@ -206,7 +206,7 @@ values of the mean:
 
     #> The model "weighted" was succesfully fitted using:
     #> lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
-```R
+```
 
 Notice how we specify the `weights` argument for the `lmrob` function
 using the variable names in our model. All the parameters that don't
