@@ -559,7 +559,7 @@ correspondingly, shows four sub-summaries.
     #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
     #> F-statistic: 4.28e+04 on 2 and 237 DF,  p-value: <2e-16
     #> 
-    #> #>--  channel  :  "Green R" --#>
+    #> ##--  channel  :  "Green R" --##
     #> 
     #> Residuals:
     #>    Min     1Q Median     3Q    Max 
@@ -622,6 +622,7 @@ correspondingly, shows four sub-summaries.
     #> Residual standard error: 72.8 on 237 degrees of freedom
     #> Multiple R-squared:  0.998,  Adjusted R-squared:  0.998 
     #> F-statistic: 6.49e+04 on 2 and 237 DF,  p-value: <2e-16
+```
 
 Because we did not specify a model name in the call to the
 `my.obj$print.model.summary()` function, it has returned the `standard`
