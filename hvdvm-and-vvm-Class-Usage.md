@@ -4,7 +4,7 @@ This vignette describes the functionality in the *hvdvm* and the *vvm* classes w
 
 In the examples, instead of the `my.hvdvm` or the `my.vvm` object ---when possible--- we will use `my.obj` to represent an object that can be instance of `hvdvm` or the `vvm` class.
 
-In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represents real (user) comments.
+In the code examples, the function output is presented prefixed with `#>`, while a single prefix `#` represents real (user) comments.
 
 
 - - - - 
@@ -53,23 +53,23 @@ just "print"" it and you will get a list of the class members.
     my.vvm <- vvm$new()
     # This command will 'print' the instance
     my.vvm
-    ## <vvm>
-    ##   Public:
-    ##     .pack: function
-    ##     .unpack: function
-    ##     channel.labels: active binding
-    ##     cov.df: active binding
-    ##     digest: function
-    ##     exists.model: function
-    ##     fit.model: function
-    ##     get.model: function
-    ##     get.model.predictions: function
-    ##     initialize: function
-    ##     model.list: active binding
-    ##     plot: function
-    ##     print.model.summary: function
-    ##     remove.model: function
-    ##     var.df: active binding
+    #> <vvm>
+    #>   Public:
+    #>     .pack: function
+    #>     .unpack: function
+    #>     channel.labels: active binding
+    #>     cov.df: active binding
+    #>     digest: function
+    #>     exists.model: function
+    #>     fit.model: function
+    #>     get.model: function
+    #>     get.model.predictions: function
+    #>     initialize: function
+    #>     model.list: active binding
+    #>     plot: function
+    #>     print.model.summary: function
+    #>     remove.model: function
+    #>     var.df: active binding
 
 The components whose name start with a period `.` are intended for
 internal use only, please just ignore them.
@@ -155,8 +155,8 @@ To this effect we will leave the default value for all the
     # Fit the default 'lm' model and save it with the default 'standard' name.
     my.obj$fit.model()
 
-    ## The model "standard" was succesfully fitted using:
-    ## lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
+    #> The model "standard" was succesfully fitted using:
+    #> lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
 
 The output after the model fitting mentions the model family (`lm`), the
 formula (`formula`) and the source data (`data = model.src("std.var")`).
@@ -193,8 +193,8 @@ values of the mean:
     # This time we will set the model name and model family parameters
     my.object$fit.model(model.name = 'weighted', model.family = 'lmrob', weights=1/mean^2)
 
-    ## The model "weighted" was succesfully fitted using:
-    ## lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
+    #> The model "weighted" was succesfully fitted using:
+    #> lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
 
 Notice how we specify the `weights` argument for the `lmrob` function
 using the variable names in our model. All the parameters that don't
@@ -515,92 +515,92 @@ correspondingly, shows four sub-summaries.
 
     # Get a data frame with the model predictions
     my.obj$print.model.summary()
-    ## #-------
-    ## # Model Name: "standard"
-    ## #
-    ## # Call:
-    ## # lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
-    ## #-------
-    ## 
-    ## ##--  channel  :  "Red" --##
-    ## 
-    ## Residuals:
-    ##     Min      1Q  Median      3Q     Max 
-    ## -197.46   -4.01   -2.54    2.35  260.82 
-    ## 
-    ## Coefficients:
-    ##             Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept) 5.12e+00   3.45e+00    1.48     0.14
-    ## mean        4.43e-01   5.49e-03   80.73   <2e-16
-    ## I(mean^2)   1.29e-05   9.85e-07   13.12   <2e-16
-    ## 
-    ## Residual standard error: 41.4 on 237 degrees of freedom
-    ## Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
-    ## F-statistic: 4.28e+04 on 2 and 237 DF,  p-value: <2e-16
-    ## 
-    ## ##--  channel  :  "Green R" --##
-    ## 
-    ## Residuals:
-    ##    Min     1Q Median     3Q    Max 
-    ## -450.7   -6.7   -0.1    3.2  441.7 
-    ## 
-    ## Coefficients:
-    ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept) -1.91e-01   7.05e+00   -0.03     0.98
-    ## mean         4.13e-01   5.05e-03   81.76   <2e-16
-    ## I(mean^2)    6.16e-06   4.07e-07   15.15   <2e-16
-    ## 
-    ## Residual standard error: 84.6 on 237 degrees of freedom
-    ## Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
-    ## F-statistic: 4.61e+04 on 2 and 237 DF,  p-value: <2e-16
-    ## 
-    ## ##--  channel  :  "Green B" --##
-    ## 
-    ## Residuals:
-    ##    Min     1Q Median     3Q    Max 
-    ## -416.2   -4.1   -0.9    2.2  381.1 
-    ## 
-    ## Coefficients:
-    ##             Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept) 2.30e+00   5.84e+00    0.39     0.69
-    ## mean        4.06e-01   4.16e-03   97.69   <2e-16
-    ## I(mean^2)   6.94e-06   3.34e-07   20.79   <2e-16
-    ## 
-    ## Residual standard error: 70 on 237 degrees of freedom
-    ## Multiple R-squared:  0.998,  Adjusted R-squared:  0.998 
-    ## F-statistic: 6.88e+04 on 2 and 237 DF,  p-value: <2e-16
-    ## 
-    ## ##--  channel  :  "Blue" --##
-    ## 
-    ## Residuals:
-    ##    Min     1Q Median     3Q    Max 
-    ## -459.9   -7.0    6.3   10.5  429.2 
-    ## 
-    ## Coefficients:
-    ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept) -1.02e+01   6.20e+00   -1.64      0.1
-    ## mean         5.05e-01   5.45e-03   92.58  < 2e-16
-    ## I(mean^2)    2.81e-06   5.37e-07    5.24  3.6e-07
-    ## 
-    ## Residual standard error: 74.6 on 237 degrees of freedom
-    ## Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
-    ## F-statistic: 4.7e+04 on 2 and 237 DF,  p-value: <2e-16
-    ## 
-    ## ##--  channel  :  "Green Avg" --##
-    ## 
-    ## Residuals:
-    ##    Min     1Q Median     3Q    Max 
-    ## -290.9   -4.7    0.8    4.9  363.5 
-    ## 
-    ## Coefficients:
-    ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept) -7.53e-01   6.07e+00   -0.12      0.9
-    ## mean         4.14e-01   4.33e-03   95.46   <2e-16
-    ## I(mean^2)    6.83e-06   3.49e-07   19.61   <2e-16
-    ## 
-    ## Residual standard error: 72.8 on 237 degrees of freedom
-    ## Multiple R-squared:  0.998,  Adjusted R-squared:  0.998 
-    ## F-statistic: 6.49e+04 on 2 and 237 DF,  p-value: <2e-16
+    #> #-------
+    #> # Model Name: "standard"
+    #> #
+    #> # Call:
+    #> # lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
+    #> #-------
+    #> 
+    #> #>--  channel  :  "Red" --#>
+    #> 
+    #> Residuals:
+    #>     Min      1Q  Median      3Q     Max 
+    #> -197.46   -4.01   -2.54    2.35  260.82 
+    #> 
+    #> Coefficients:
+    #>             Estimate Std. Error t value Pr(>|t|)
+    #> (Intercept) 5.12e+00   3.45e+00    1.48     0.14
+    #> mean        4.43e-01   5.49e-03   80.73   <2e-16
+    #> I(mean^2)   1.29e-05   9.85e-07   13.12   <2e-16
+    #> 
+    #> Residual standard error: 41.4 on 237 degrees of freedom
+    #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
+    #> F-statistic: 4.28e+04 on 2 and 237 DF,  p-value: <2e-16
+    #> 
+    #> #>--  channel  :  "Green R" --#>
+    #> 
+    #> Residuals:
+    #>    Min     1Q Median     3Q    Max 
+    #> -450.7   -6.7   -0.1    3.2  441.7 
+    #> 
+    #> Coefficients:
+    #>              Estimate Std. Error t value Pr(>|t|)
+    #> (Intercept) -1.91e-01   7.05e+00   -0.03     0.98
+    #> mean         4.13e-01   5.05e-03   81.76   <2e-16
+    #> I(mean^2)    6.16e-06   4.07e-07   15.15   <2e-16
+    #> 
+    #> Residual standard error: 84.6 on 237 degrees of freedom
+    #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
+    #> F-statistic: 4.61e+04 on 2 and 237 DF,  p-value: <2e-16
+    #> 
+    #> #>--  channel  :  "Green B" --#>
+    #> 
+    #> Residuals:
+    #>    Min     1Q Median     3Q    Max 
+    #> -416.2   -4.1   -0.9    2.2  381.1 
+    #> 
+    #> Coefficients:
+    #>             Estimate Std. Error t value Pr(>|t|)
+    #> (Intercept) 2.30e+00   5.84e+00    0.39     0.69
+    #> mean        4.06e-01   4.16e-03   97.69   <2e-16
+    #> I(mean^2)   6.94e-06   3.34e-07   20.79   <2e-16
+    #> 
+    #> Residual standard error: 70 on 237 degrees of freedom
+    #> Multiple R-squared:  0.998,  Adjusted R-squared:  0.998 
+    #> F-statistic: 6.88e+04 on 2 and 237 DF,  p-value: <2e-16
+    #> 
+    #> #>--  channel  :  "Blue" --#>
+    #> 
+    #> Residuals:
+    #>    Min     1Q Median     3Q    Max 
+    #> -459.9   -7.0    6.3   10.5  429.2 
+    #> 
+    #> Coefficients:
+    #>              Estimate Std. Error t value Pr(>|t|)
+    #> (Intercept) -1.02e+01   6.20e+00   -1.64      0.1
+    #> mean         5.05e-01   5.45e-03   92.58  < 2e-16
+    #> I(mean^2)    2.81e-06   5.37e-07    5.24  3.6e-07
+    #> 
+    #> Residual standard error: 74.6 on 237 degrees of freedom
+    #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
+    #> F-statistic: 4.7e+04 on 2 and 237 DF,  p-value: <2e-16
+    #> 
+    #> #>--  channel  :  "Green Avg" --#>
+    #> 
+    #> Residuals:
+    #>    Min     1Q Median     3Q    Max 
+    #> -290.9   -4.7    0.8    4.9  363.5 
+    #> 
+    #> Coefficients:
+    #>              Estimate Std. Error t value Pr(>|t|)
+    #> (Intercept) -7.53e-01   6.07e+00   -0.12      0.9
+    #> mean         4.14e-01   4.33e-03   95.46   <2e-16
+    #> I(mean^2)    6.83e-06   3.49e-07   19.61   <2e-16
+    #> 
+    #> Residual standard error: 72.8 on 237 degrees of freedom
+    #> Multiple R-squared:  0.998,  Adjusted R-squared:  0.998 
+    #> F-statistic: 6.49e+04 on 2 and 237 DF,  p-value: <2e-16
 
 Because we did not specify a model name in the call to the
 `my.obj$print.model.summary()` function, it has returned the `standard`
@@ -616,43 +616,43 @@ channel in the `weighted` model:
 
     # Get a data frame with the model predictions
     my.obj$print.model.summary('weighted', select='Blue')
-    ## #-------
-    ## # Model Name: "weighted"
-    ## #
-    ## # Call:
-    ## # lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
-    ## #-------
-    ## 
-    ## ##--  channel  :  "Blue" --##
-    ## 
-    ## Residuals:
-    ##      Min       1Q   Median       3Q      Max 
-    ## -561.250   -4.010    0.127    5.529  369.654 
-    ## 
-    ## Coefficients:
-    ##             Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept) 1.71e+00   2.42e-01    7.07  1.8e-11
-    ## mean        4.73e-01   2.54e-03  186.69  < 2e-16
-    ## I(mean^2)   6.58e-06   7.37e-07    8.93  < 2e-16
-    ## 
-    ## Robust residual standard error: 0.0234 
-    ## Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
-    ## Convergence in 11 IRWLS iterations
-    ## 
-    ## Robustness weights: 
-    ##  15 weights are ~= 1. The remaining 225 ones are summarized as
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   0.323   0.889   0.951   0.912   0.985   0.999 
-    ## Algorithmic parameters: 
-    ## tuning.chi         bb tuning.psi refine.tol    rel.tol  solve.tol 
-    ##   1.55e+00   5.00e-01   4.69e+00   1.00e-07   1.00e-07   1.00e-07 
-    ##      nResample         max.it       best.r.s       k.fast.s          k.max 
-    ##            500             50              2              1            200 
-    ##    maxit.scale      trace.lev            mts     compute.rd fast.s.large.n 
-    ##            200              0           1000              0           2000 
-    ##           psi   subsampling           cov 
-    ##    "bisquare" "nonsingular" ".vcov.avar1" 
-    ## seed : int(0)
+    #> #-------
+    #> # Model Name: "weighted"
+    #> #
+    #> # Call:
+    #> # lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
+    #> #-------
+    #> 
+    #> #>--  channel  :  "Blue" --#>
+    #> 
+    #> Residuals:
+    #>      Min       1Q   Median       3Q      Max 
+    #> -561.250   -4.010    0.127    5.529  369.654 
+    #> 
+    #> Coefficients:
+    #>             Estimate Std. Error t value Pr(>|t|)
+    #> (Intercept) 1.71e+00   2.42e-01    7.07  1.8e-11
+    #> mean        4.73e-01   2.54e-03  186.69  < 2e-16
+    #> I(mean^2)   6.58e-06   7.37e-07    8.93  < 2e-16
+    #> 
+    #> Robust residual standard error: 0.0234 
+    #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
+    #> Convergence in 11 IRWLS iterations
+    #> 
+    #> Robustness weights: 
+    #>  15 weights are ~= 1. The remaining 225 ones are summarized as
+    #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    #>   0.323   0.889   0.951   0.912   0.985   0.999 
+    #> Algorithmic parameters: 
+    #> tuning.chi         bb tuning.psi refine.tol    rel.tol  solve.tol 
+    #>   1.55e+00   5.00e-01   4.69e+00   1.00e-07   1.00e-07   1.00e-07 
+    #>      nResample         max.it       best.r.s       k.fast.s          k.max 
+    #>            500             50              2              1            200 
+    #>    maxit.scale      trace.lev            mts     compute.rd fast.s.large.n 
+    #>            200              0           1000              0           2000 
+    #>           psi   subsampling           cov 
+    #>    "bisquare" "nonsingular" ".vcov.avar1" 
+    #> seed : int(0)
 
 This function calls the `base::summary()` function corresponding to the
 model family used for the model fitting. Those functions accepts other
@@ -683,9 +683,9 @@ model.
     # Get a list with the 'standard' model fitting objects
     std.model <- my.obj$get.model()
     class(std.model)
-    ## [1] "list"
+    #> [1] "list"
     names(std.model)
-    ## [1] "Red"       "Green R"   "Green B"   "Blue"      "Green Avg"
+    #> [1] "Red"       "Green R"   "Green B"   "Blue"      "Green Avg"
 
 Now we can use the `Blue` channel model object to compute our desired
 predictions.
@@ -771,23 +771,23 @@ fitted.
 
     # List the models fitted so far.
     my.obj$model.list
-    ## $standard
-    ## [1] "lm(formula = var ~ mean, data = model.src(\"std.var\"))"
-    ## 
-    ## $weighted
-    ## [1] "lmrob(formula = var ~ mean, data = model.src(\"std.var\"), weights = 1/mean^2)"
+    #> $standard
+    #> [1] "lm(formula = var ~ mean, data = model.src(\"std.var\"))"
+    #> 
+    #> $weighted
+    #> [1] "lmrob(formula = var ~ mean, data = model.src(\"std.var\"), weights = 1/mean^2)"
 
 The `my.obj$exists.model` function help us to find out if a particular
 model exists.
 
     # We have a model named 'weighted'
     my.obj$exists.model('weighted')
-    ## lmrob(formula = var ~ mean, data = model.src("std.var"), weights = 1/mean^2)
-    ## [1] TRUE
+    #> lmrob(formula = var ~ mean, data = model.src("std.var"), weights = 1/mean^2)
+    #> [1] TRUE
     # But we dont have other one called 'log-log'
     my.obj$exists.model('log-log')
-    ## The model"log-log" does not exists.
-    ## [1] FALSE
+    #> The model"log-log" does not exists.
+    #> [1] FALSE
 
 To remove a model, we call the, `my.obj$remove.model()` function. In
 this case, for security reasons, there is no default name, you must be
@@ -795,15 +795,15 @@ specify it.
 
     # We have a model named 'standard' ...
     my.obj$exists.model('standard')
-    ## lm(formula = var ~ mean, data = model.src("std.var"))
-    ## [1] TRUE
+    #> lm(formula = var ~ mean, data = model.src("std.var"))
+    #> [1] TRUE
     # .. but we don't want it any more
     my.obj$remove.model('standard')
-    ## The model with name"standard"has been removed.
+    #> The model with name"standard"has been removed.
     # Now, it doesn't exists
     my.obj$exists.model('standard')
-    ## The model"standard" does not exists.
-    ## [1] FALSE
+    #> The model"standard" does not exists.
+    #> [1] FALSE
 
 Plotting
 ========
@@ -828,8 +828,8 @@ As we already saw, this is the one with the same name as the
 
     # Rebuild the previously deleted 'standard' model
     my.obj$fit.model()
-    ## The model "standard" was succesfully fitted using:
-    ## lm(formula = var ~ mean, data = model.src("std.var"))
+    #> The model "standard" was succesfully fitted using:
+    #> lm(formula = var ~ mean, data = model.src("std.var"))
     # Plot the 'standard' model
     my.obj$plot(model.name = TRUE)
 
