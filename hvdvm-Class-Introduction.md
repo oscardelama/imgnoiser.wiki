@@ -621,7 +621,7 @@ the `mean` variables for each `channel`.
     # Plot the data in the standard model
     my.hvdvm$plot(warnings=TRUE)
 
-![hvdvm standard model](https://github.com/oscardelama/imgnoiser/blob/master/vignettes/hvdvm-introduction_files/figure-markdown_strict/unnamed-chunk-17-1.png)
+![hvdvm standard model](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-introduction/img-1.png)
 
 We will see later the use of the plot function in more detail.
 
@@ -714,4 +714,4 @@ There are more `hvdvm` class functions you can call from your class
 object, they are introduced in the [*"hvdvm and vvm Class Usage"*
 vignette](hvdvm-and-vvm-usage.html).
 
-⇒⇐
+&crarr;
