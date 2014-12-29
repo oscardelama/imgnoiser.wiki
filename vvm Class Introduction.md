@@ -6,7 +6,7 @@ at different exposition levels have a known relationship, which is
 useful to profile a camera sensor noise response and to compute some
 sensor noise performance characteristic values.
 
-In the code examples, the function output is presented prefixed by `##`,
+In the code examples, the function output is presented prefixed by `#>`,
 while a single `#` represents real (user) comments.
 
 - - - - 
@@ -117,23 +117,23 @@ those whose name start with a period `.` which are meant for internal
 use only.
 
     my.vvm
-    ## <vvm>
-    ##   Public:
-    ##     .pack: function
-    ##     .unpack: function
-    ##     channel.labels: active binding
-    ##     cov.df: active binding
-    ##     digest: function
-    ##     exists.model: function
-    ##     fit.model: function
-    ##     get.model: function
-    ##     get.model.predictions: function
-    ##     initialize: function
-    ##     model.list: active binding
-    ##     plot: function
-    ##     print.model.summary: function
-    ##     remove.model: function
-    ##     var.df: active binding
+    #> <vvm>
+    #>   Public:
+    #>     .pack: function
+    #>     .unpack: function
+    #>     channel.labels: active binding
+    #>     cov.df: active binding
+    #>     digest: function
+    #>     exists.model: function
+    #>     fit.model: function
+    #>     get.model: function
+    #>     get.model.predictions: function
+    #>     initialize: function
+    #>     model.list: active binding
+    #>     plot: function
+    #>     print.model.summary: function
+    #>     remove.model: function
+    #>     var.df: active binding
 
 Notice in the above list, there are some elements with the "active
 binding" tag. We will call them object variables or just variables. We
@@ -173,7 +173,7 @@ image samples were processed.
     imgnoiser.option('show.progress', FALSE)
     # The image files are in the './samples/' folder
     my.vvm$digest('crop_', 240, './samples/')
-    ## 240 image samples were successfully processed.
+    #> 240 image samples were successfully processed.
 
 Getting the Computed Values
 ===========================
