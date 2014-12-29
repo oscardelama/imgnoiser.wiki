@@ -145,7 +145,7 @@ Digesting the Image Samples
 The function that reads and process the image samples in the `vvm` class
 is called `digest()`. We must feed that function with a sequence of
 image samples, prepared as described in the section [*"Input data for
-the *vvm\* Procedure"\*](#vvm-input).
+the vvm Procedure"*](#vvm-input).
 
 For this example, we have 240 image samples named {`crop_1.fit`,
 `crop_2.fit`, ... `crop_240.fit`} in a folder called 'samples'. The
