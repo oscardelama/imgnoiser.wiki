@@ -86,8 +86,8 @@ We need a set of image file samples, with the
 [`FITS`](http://fits.gsfc.nasa.gov/) or the 
 [`PGM`](http://netpbm.sourceforge.net/doc/pgm.html) format, from shots
 taken to a uniformly lit flat plain surface. The vignette [*Collecting
-Image Samples"*](collecting-samples.html) contains a thorough
-explanation about how to get those image samples.
+Image Samples"*](https://github.com/oscardelama/imgnoiser/wiki/Collecting-Image-Samples) 
+contains a thorough explanation about how to get those image samples.
 
 As we have already seen, we will need pairs of photographs taken under
 identical conditions. The functions in the `hvdvm` class will process
@@ -227,7 +227,7 @@ set the value `crop_1.fit` for the first row, `crop_2.fit` for the
 second one and so on.
 
 It is very important the crop file names and the photo file names are
-correctly matched, otherwise images taken with differente conditions
+correctly matched, otherwise images taken with different conditions
 will be paired and produce unexpected and invalid results. Furthermore,
 the crop file names should also be correct, so the class can open and
 read those image files, they must not include the file path, but just
