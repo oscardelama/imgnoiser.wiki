@@ -180,7 +180,7 @@ file, we can use the *ImageMagick* `-extract` command using the
 
 Using this command we will cut –for example– starting from the (20,30)
 image position, an area of 40 pixels of width and 32 pixels of height.
-The position coordinate system has as origin the image pixel at the top
+The system of position coordinates has as origin the image pixel at the top
 left corner as the (0,0) position.
 
 ![ImageMagick-Extract](https://github.com/oscardelama/imgnoiser/blob/master/docs/collecting-samples/ImageMagick-Extract.png)
