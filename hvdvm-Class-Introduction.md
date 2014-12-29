@@ -99,8 +99,10 @@ combinations for a given number of *identical* shots. For example from 6
 shots taken in the same conditions, 15 combinations will be processed by
 the class (bringing 15 observations for the model fitting).
 
+```R
     choose(6, 2)
     #> [1] 15
+```
 
 The `hvdvm` class needs information to identify the shots taken under
 identical conditions in the form of a .csv file, which we will call the
@@ -190,7 +192,7 @@ column names:
 </table>
 
 The exact column names you will get from the `ExifToool.exe` command
-depend on your camera brand. However they will be easy to identify.
+depend on your camera brand. However, they will be easy to identify.
 
 The `hvdvm` class expects the *photo conditions file* contains the
 following columns.
@@ -208,9 +210,9 @@ columns are not important, the procedure will just distinguish the
 differente values in them. For example, `shutter.speed` can contain
 `'1/50'` or `0.02` or just `'50'`.
 
-The names of these columns is required exactly as shown in the list
+The names of these columns are required exactly as shown in the list
 above. However, there is an option in the `hvdvm` to make a mapping from
-other column names to this ones.
+other column names to these ones.
 
 Notice the `crop.file.name` and `lighting` columns do not come in the
 `ExifTool` .csv file. We must add those columns to the .csv file "by
@@ -262,11 +264,13 @@ is a `hvdvm` instance object.
 Once we have an object of the class, we can access to the class
 functions and variables through that particular object. For example:
 
+```R
     # Create an 'hvdvm' instance object and save it in the 'my.hvdvm.object' variable
     my.hvdvm.object <- hvdvm.new()
     # Starting from here we access to all the class functions and variables using the
     # instance object
     my.hvdvm.object$digest('iso100White.csv')
+```
 
 Of course, we can create many instances, for the processing of the same
 or different image samples.
@@ -276,17 +280,22 @@ image samples have the RGGB pattern for the layout of the photosites
 color filters. we can get detailed information about the `hvdvm$new()`
 function parameters, with the command:
 
+```R
     help('hvdvm$new')
+```
 
 We will save our instance object in the `my.hvdvm` variable.
 
+```R
     my.hvdvm <- hvdvm$new(has.RGGB.pattern = TRUE)
+```
 
 If we print this variable, we will get --in a nice style-- a list of its
 members. Those are the class members you can use, with exception to
 those whose name start with a period `.` which are meant for internal
 use only.
 
+```R
     my.hvdvm
     #> <hvdvm>
     #>   Public:
@@ -306,6 +315,7 @@ use only.
     #>     print.model.summary: function
     #>     remove.model: function
     #>     var.df: active binding
+```
 
 Notice in the above list, there are some elements with the "active
 binding" tag. We will call them object variables or just variables. We
@@ -418,10 +428,12 @@ done. If that option is `FALSE`, as in this example, at the end of the
 processing, the `digest()` function will print a message about how many
 sample combinations were processed.
 
+```R
     imgnoiser.option('show.progress', FALSE)
     # The image files are in the './img/' folder
     my.hvdvm$digest('iso100White.csv', './img/')
     # 610 different sample combinations were processed.
+```
 
 Getting the Computed Values
 ===========================
@@ -440,8 +452,10 @@ For the `hvdvm` technique used by this class, this variance is half of
 the variance in the delta image, computed for each channel in the image
 samples.
 
+```R
     # Get the computed variance
     head(my.hvdvm$var.df)
+```
 
 <table>
 <caption><strong>Variance and Mean results</strong></caption>
@@ -518,8 +532,10 @@ conditions and vice versa.
 We can get the different photographic conditions reading the
 `hvdvm$photo.conditions.df` variable.
 
+```R
     # Get the different photographic conditions
     head(my.hvdvm$photo.conditions.df)
+```
 
 <table>
 <caption><strong>Photographic Conditions</strong></caption>
@@ -618,8 +634,10 @@ corresponding one in the `pict2` sample.
 Now we can plot the data showing the relationship between the `var` and
 the `mean` variables for each `channel`.
 
+```R
     # Plot the data in the standard model
     my.hvdvm$plot(warnings=TRUE)
+```
 
 ![hvdvm standard model](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-introduction/img-1.png)
 
@@ -637,8 +655,10 @@ channels whose *covariance* is shown in the `cov` column. All the other
 columns have the same meaning as in the *variance* data in the
 `hvdvm$var.df` variable we saw above.
 
+```R
     # Get the computed covariance
     head(my.hvdvm$cov.df)
+```
 
 <table>
 <caption><strong>Covariance result</strong></caption>
