@@ -63,7 +63,7 @@ called an observation.
 Unfortunately, for the observations we will collect, the photosite
 values variance is
 [*heteroscedastic*](http://en.wikipedia.org/wiki/Heteroscedasticity)
-with respect to their mean. @@ In particular the photosite
+with respect to their mean. In particular the photosite
 variance increases linearly with their mean. In other words, with
 higher mean there is greater uncertainty about where the fitted model
 should pass in the variance/mean space.
@@ -194,7 +194,7 @@ Now we have a sample file which can be processed by `imgnoiser` classes.
 Sample Borders and Channel Identification
 =========================================
 
-Most digital camera sensors @@ (DSLR ) contain a 2x2 pixel block (Bayer
+Most digital camera sensors  (DSLR) contain a 2x2 pixel block (Bayer
 filter) repeated along its surface. That's the kind of sensor expected
 by the `imgnoiser` package. In generic terms it is said those blocks are
 composed by channels. However, starting from the image top left corner,
@@ -229,7 +229,7 @@ Depending on how many pixels you left above and at the left of your
 samples, this pattern will also repeat from the top left corner of your
 samples or not. If you left an even number of pixels above and at the
 left of your samples, the pattern will repeat exactly into your samples
-and that is practice we recommend to avoid confusions. Be aware @@ of
+and that is practice we recommend to avoid confusions. Be aware of
 the coordinates of the pixels origin in the software you use. If it is
 (0,0), even coordinates value will align the sample with the image
 pattern, but if it is (1,1) you will need to use odd coordinate values.
