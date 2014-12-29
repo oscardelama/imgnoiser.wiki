@@ -36,7 +36,7 @@ Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from
 explains how to handle the heteroscedasticity that appear in the data
 computed by the `hvdvm` and `vvm` class.
 
-In the code examples, the function output is presented prefixed with `##`, while a single prefix `#` represents real (user) comments.
+In the code examples, the function output is presented prefixed with `#>`, while a single prefix `#` represents real (user) comments.
 
 - - - - 
 Table of Contents
@@ -288,24 +288,24 @@ those whose name start with a period `.` which are meant for internal
 use only.
 
     my.hvdvm
-    ## <hvdvm>
-    ##   Public:
-    ##     .pack: function
-    ##     .unpack: function
-    ##     channel.labels: active binding
-    ##     cov.df: active binding
-    ##     digest: function
-    ##     exists.model: function
-    ##     fit.model: function
-    ##     get.model: function
-    ##     get.model.predictions: function
-    ##     initialize: function
-    ##     model.list: active binding
-    ##     photo.conditions.df: active binding
-    ##     plot: function
-    ##     print.model.summary: function
-    ##     remove.model: function
-    ##     var.df: active binding
+    #> <hvdvm>
+    #>   Public:
+    #>     .pack: function
+    #>     .unpack: function
+    #>     channel.labels: active binding
+    #>     cov.df: active binding
+    #>     digest: function
+    #>     exists.model: function
+    #>     fit.model: function
+    #>     get.model: function
+    #>     get.model.predictions: function
+    #>     initialize: function
+    #>     model.list: active binding
+    #>     photo.conditions.df: active binding
+    #>     plot: function
+    #>     print.model.summary: function
+    #>     remove.model: function
+    #>     var.df: active binding
 
 Notice in the above list, there are some elements with the "active
 binding" tag. We will call them object variables or just variables. We
