@@ -336,4 +336,4 @@ There are more `vvm` class functions you can call from your class
 object, they are introduced in the [*"hvdvm and vvm Class Usage"*
 vignette](hvdvm-and-vvm-usage.html).
 
-⇒⇐
+&crarr;
