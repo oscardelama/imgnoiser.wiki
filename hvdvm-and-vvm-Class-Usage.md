@@ -1,4 +1,4 @@
-The `hvdvm` and the `vvm` classes process the raw image samples in different way, and correspondingly their output must be interpreted in different way. From the point of view of these classes implementation, this mean they have very different `digest()` function and the data in their `var.df` and `cov.df` variables have different meanings. However, from an operational point of view, everything else in these classes works in the same way and with the same semantics. Of course, everything derived from their data, as plot or a fitted models must be interpreted considering the nature of their data.
+The `hvdvm` and the `vvm` classes process the raw image samples in different way, and correspondingly their output must be interpreted in different way. From the point of view of these classes implementation, @@ this means they have very different `digest()` functions and the data in their `var.df` and `cov.df` variables have different meanings. However, from an operational point of view, everything else in these classes works in the same way and with the same semantics. Of course, everything derived from their data, as plot or a fitted models must be interpreted considering the nature of their data.
 
 This vignette describes the functionality in the *hvdvm* and the *vvm* classes with the same behaviour. Before to read this vignette we encourage you to read first the [*"hvdvm class usage"*](hvdvm-introduction.html) or the [*"vvm class usage"*](vvm-introduction.html) vignette, because this one is the follow up of both of them.
 
@@ -36,8 +36,10 @@ To get the documentation of the `new()` function in the class `hvdvm`,
 one would expect the use of either of the following equivalent R
 commands:
 
+```R
     ?hvdvm$new
     help('hvdvm$new')
+```
 
 However, the first one won't work and will throw you an error. The
 second one will work just fine.
@@ -50,6 +52,7 @@ documentation, use the second way as in `help('hvdvm$new')`.
 If you don't recall which functions are available in a class instance,
 just "print"" it and you will get a list of the class members.
 
+```R
     my.vvm <- vvm$new()
     # This command will 'print' the instance
     my.vvm
@@ -70,6 +73,7 @@ just "print"" it and you will get a list of the class members.
     #>     print.model.summary: function
     #>     remove.model: function
     #>     var.df: active binding
+```
 
 The components whose name start with a period `.` are intended for
 internal use only, please just ignore them.
@@ -78,12 +82,16 @@ Now, if ---for example--- you want to know more detail about the
 `fit.model()` function, in the above list, —as we saw above— you can
 use:
 
+```R
     help('vvm$fit.model')
+```
 
 If you don't have a class instance, you can easily get an overview of
 the `hvdvm` class components, with the following command.
 
+```R
     ?hvdvm.class
+```
 
 You will get a list of the class functions with links to more detailed
 documentation of the `hvdvm` class components. The same applies to the
@@ -152,11 +160,13 @@ We can start using a simple (OLS: ordinary least squares) line fitting.
 To this effect we will leave the default value for all the
 `hvdvm$fit.model()` function arguments:
 
+```R
     # Fit the default 'lm' model and save it with the default 'standard' name.
     my.obj$fit.model()
 
     #> The model "standard" was succesfully fitted using:
     #> lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
+```
 
 The output after the model fitting mentions the model family (`lm`), the
 formula (`formula`) and the source data (`data = model.src("std.var")`).
@@ -190,11 +200,13 @@ overwrite that model.
 Lets fit a robust linear model using as weight the reciprocal squared
 values of the mean:
 
+```R
     # This time we will set the model name and model family parameters
     my.object$fit.model(model.name = 'weighted', model.family = 'lmrob', weights=1/mean^2)
 
     #> The model "weighted" was succesfully fitted using:
     #> lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
+```R
 
 Notice how we specify the `weights` argument for the `lmrob` function
 using the variable names in our model. All the parameters that don't
@@ -209,9 +221,11 @@ We can get the predictions from the `standard` model we just fit, by
 calling the `my.obj$get.model.predictions()` function with the default
 arguments:
 
+```R
     # Get a data frame with the model predictions for the 'standard' model
     preds <- my.obj$get.model.predictions()
     head(preds)
+```
 
 <table>
 <caption><strong>Model predictions: lm</strong></caption>
@@ -294,10 +308,12 @@ set this option, to the value that suits you best, before calling the
 standard error (`sderr`) in this function output, you can compute them
 again by yourself as in the following example.
 
+```R
     # Confidence limits using 2.5 as confidence factor
     preds$lcl <- preds$var - 2.5*preds$sderr
     preds$ucl <- preds$var + 2.5*preds$sderr
     head(preds)
+```
 
 <table>
 <caption><strong>Customized Confidence Limits</strong></caption>
@@ -366,6 +382,7 @@ again by yourself as in the following example.
 This model predictions span the complete range of predictor values in
 the original data source:
 
+```R
     # Get the predictor range from predictions
     pred.ranges <- t(sapply(split(preds$mean, preds$channel), range))
     # Get the predictor range from source data
@@ -373,6 +390,7 @@ the original data source:
     # Compare source and prediction ranges
     data.frame('pred.bot' = pred.ranges[,1], 'pred.top' = pred.ranges[,2],
                'src.bot'  = src.ranges[,1],  'src.top'  = src.ranges[,2])
+```
 
 <table>
 <caption><strong>Predictor vs Source data ranges</strong></caption>
@@ -436,8 +454,10 @@ To get the predictions from a fitting model not named `standard`, as the
 `weighted` model we fit before, we just have to mention its name in the
 call to the `my.obj$get.model.predictions()` function.
 
+```R
     # Get a data frame with the model predictions for the 'weighted' mode
     my.obj$get.model.predictions('weighted')
+```
 
 <table>
 <caption><strong>Model predictions: Weighted</strong></caption>
@@ -513,6 +533,7 @@ As the source data is grouped by `channel`, there is a model fitted for
 each one of them. This fact gets reflected in the summary, which
 correspondingly, shows four sub-summaries.
 
+```R
     # Get a data frame with the model predictions
     my.obj$print.model.summary()
     #> #-------
@@ -522,7 +543,7 @@ correspondingly, shows four sub-summaries.
     #> # lm(formula = var ~ mean + I(mean^2), data = model.src("std.var"))
     #> #-------
     #> 
-    #> #>--  channel  :  "Red" --#>
+    #> ##--  channel  :  "Red" --##
     #> 
     #> Residuals:
     #>     Min      1Q  Median      3Q     Max 
@@ -554,7 +575,7 @@ correspondingly, shows four sub-summaries.
     #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
     #> F-statistic: 4.61e+04 on 2 and 237 DF,  p-value: <2e-16
     #> 
-    #> #>--  channel  :  "Green B" --#>
+    #> ##--  channel  :  "Green B" --##
     #> 
     #> Residuals:
     #>    Min     1Q Median     3Q    Max 
@@ -586,7 +607,7 @@ correspondingly, shows four sub-summaries.
     #> Multiple R-squared:  0.997,  Adjusted R-squared:  0.997 
     #> F-statistic: 4.7e+04 on 2 and 237 DF,  p-value: <2e-16
     #> 
-    #> #>--  channel  :  "Green Avg" --#>
+    #> ##--  channel  :  "Green Avg" --##
     #> 
     #> Residuals:
     #>    Min     1Q Median     3Q    Max 
@@ -623,7 +644,7 @@ channel in the `weighted` model:
     #> # lmrob(formula = var ~ mean + I(mean^2), data = model.src("std.var"), weights = 1/mean^2)
     #> #-------
     #> 
-    #> #>--  channel  :  "Blue" --#>
+    #> ##--  channel  :  "Blue" --##
     #> 
     #> Residuals:
     #>      Min       1Q   Median       3Q      Max 
@@ -680,20 +701,24 @@ for all the channels fitted in a given model. As usual, without any
 argument, this function returns the model objects for the `standard`
 model.
 
+```R
     # Get a list with the 'standard' model fitting objects
     std.model <- my.obj$get.model()
     class(std.model)
     #> [1] "list"
     names(std.model)
     #> [1] "Red"       "Green R"   "Green B"   "Blue"      "Green Avg"
+```
 
 Now we can use the `Blue` channel model object to compute our desired
 predictions.
 
+```R
     preds.mean <- data.frame(mean=seq(1000, 2000, by=100))
     # Get the predictions for the Blue channel using the corresponding model object
     preds.var <- predict(std.model[['Blue']], newdata=preds.mean)
     preds <- data.frame(preds.mean, var=preds.var)
+```
 
 <table>
 <caption><strong>Customized Model Predictions</strong></caption>
@@ -737,9 +762,11 @@ channel by label or by index. For example, we will use the `confint()`
 function, to get the confidence intervals for the coefficients in the
 regression for the `Red` channel.
 
+```R
     # Confidence intervals for the 'Red' model parameters (from the 'standard' fitting)
     models <- my.obj$get.model(select='Red')
     confint(models[[1]])
+```
 
 <table>
 <thead>
@@ -769,6 +796,7 @@ List, Query and Remove Fitted Models
 The `hvdvm$model.list` variable provides a list with the models already
 fitted.
 
+```R
     # List the models fitted so far.
     my.obj$model.list
     #> $standard
@@ -776,10 +804,12 @@ fitted.
     #> 
     #> $weighted
     #> [1] "lmrob(formula = var ~ mean, data = model.src(\"std.var\"), weights = 1/mean^2)"
+```
 
 The `my.obj$exists.model` function help us to find out if a particular
 model exists.
 
+```R
     # We have a model named 'weighted'
     my.obj$exists.model('weighted')
     #> lmrob(formula = var ~ mean, data = model.src("std.var"), weights = 1/mean^2)
@@ -788,11 +818,13 @@ model exists.
     my.obj$exists.model('log-log')
     #> The model"log-log" does not exists.
     #> [1] FALSE
+```
 
 To remove a model, we call the, `my.obj$remove.model()` function. In
 this case, for security reasons, there is no default name, you must be
 specify it.
 
+```R
     # We have a model named 'standard' ...
     my.obj$exists.model('standard')
     #> lm(formula = var ~ mean, data = model.src("std.var"))
@@ -804,6 +836,7 @@ specify it.
     my.obj$exists.model('standard')
     #> The model"standard" does not exists.
     #> [1] FALSE
+```
 
 Plotting
 ========
@@ -826,12 +859,14 @@ if we set this parameter to `TRUE`, *the default model* will be plotted.
 As we already saw, this is the one with the same name as the
 `fit.model.name` option value, which by default is `standard`.
 
+```R
     # Rebuild the previously deleted 'standard' model
     my.obj$fit.model()
     #> The model "standard" was succesfully fitted using:
     #> lm(formula = var ~ mean, data = model.src("std.var"))
     # Plot the 'standard' model
     my.obj$plot(model.name = TRUE)
+```
 
 ![the 'standard' model](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-and-vvm-usage/img-1.png)
 
@@ -874,6 +909,7 @@ function](https://github.com/hadley/ggplot2/wiki/Share-a-legend-between-two-ggpl
 using those plot objects as arguments, to draw both plots sharing the
 same title, `y` axis label and legend.
 
+```R
     # Get the OLS linear regression plot
     std.plot <- my.obj$plot(model.name=TRUE, print=FALSE, 
                       xlab='Mean', ylab=NULL, main=NULL, xlim=c(0,300), ylim=c(0, 150))
@@ -888,6 +924,7 @@ same title, `y` axis label and legend.
                  ,'Two plots sharing title, y label and legend'
                  ,'Variance (ADU^2)'
                  )
+```
 
 ![Two plots sharing title, y label and legend](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-and-vvm-usage/img-2.png)
 
@@ -909,6 +946,7 @@ default, we also load all the `imgnoiser` package options. The
 to change that behaviour and save or load the package options only when
 desired.
 
+```R
     # Save the my.hvdvm object, and the package options, in a file named 'my.hvdvm'
     imgnoiser.save(my.hvdvm)
     # Save the my.hvdvm object in a particula path and file name without
@@ -919,16 +957,19 @@ desired.
     hvdvm.obj <- imgnoiser.load('path/to/my.object')
     # Load the object but not the package options
     hvdvm.obj <- imgnoiser.load('path/to/my.object', load.options = FALSE)
+```
 
 Additionally we can save or load just the package options —all of them—
 with the `imgnoiser.options.save()` and `imgnoiser.options.load()`
 functions.
 
+```R
     # Save the current package options
     imgnoiser.options.save('this.options')
 
     # In another R session, load the saved package options
     imgnoiser.options.load('this.options')
+```
 
 It is not required to specify the extension in the file names, if
 actually it is not `.imn`, that extension will be appended to the given
