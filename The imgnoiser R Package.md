@@ -32,9 +32,20 @@ the.object <- imgnoiser.load('path/to/my.object')
 
 Of course, you can share your findings with your pal, sending to him the object file.
 
-The *imgnoiser* classes
------------------------
+The *imgnoiser* package classes
+--------------------------------
+
 The main procedures to process the raw image samples are encapsulated in the classes *vvm* (acronym of Var Versus Mean) and *hvdvm* (from Half-Var-delta versus Mean). However most of their services are common to both of them. You can read an introduction to those techniques in the following *wiki* pages:
 
-* [Introduction to the *vvm* class](https://github.com/oscardelama/imgnoiser/wiki/vvm-Class-Introduction)
 * [Introduction to the *hvdvm* class](https://github.com/oscardelama/imgnoiser/wiki/hvdvm-Class-Introduction)
+* [Introduction to the *vvm* class](https://github.com/oscardelama/imgnoiser/wiki/vvm-Class-Introduction)
+
+The services common to those classes are explained in:
+
+* [The *hvdvm* and *vvm* Class Usage](https://github.com/oscardelama/imgnoiser/wiki/hvdvm-and-vvm-Class-Usage)
+
+Input data for the *imgnoiser* Package Classes
+------------------------------------------------
+The very first input for the *imgnoiser* Package classes are image samples saved in files. You can read about the supported formats and the suggested tools and procedures to get them in this page:
+
+* [Collecting Image Samples](https://github.com/oscardelama/imgnoiser/wiki/Collecting-Image-Samples)
