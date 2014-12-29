@@ -1,11 +1,33 @@
 The *imgnoiser* (IMaGe NOISE R) package contains tools supporting the measurement, analysis and characterization of raw image noise from digital CMOS sensor cameras. The aim of the package is automatize as possible mot of those procedures so you can focus in the interpretation and analysis of it results.
 
-The *imgnoiser* package is developed using classes, which means its usage is slightly different to other R package, but I am sure you will find it is more convenient. You will read more details about this in the following *wiki* pages. However as a fast introduction, lets say you have to first create an instance of a package class with the *new* function:
+Brief Introduction to the Class usage
+--------------------------------------
+
+The *imgnoiser* package is developed using R6 classes, which means its usage is slightly different to other R packages, but I am sure you will find it is very convenient. You will read more details about this subject in the following *wiki* pages. However as a fast introduction, lets say you have first to create an instance of a package class with the *new* function. For example, lets create an instance of the *vvm* *imgnoiser* package class. 
 
      my.object <- vvm$new(<your creation parameters>)
 
-Then from now on, the created class instance (also called *class object* or just *object*), will carry inside itself all the information achieved during its usage. For example, lets suppose you have processed some image samples, obtained some statistics about them, and want to fit a linear model over those statistics. In this case `my.object` already *contains* the image samples statistics and you can fit the model just using:
+Then from now on, the `my.object` created class instance (also called *class object* or just *object*), will carry inside itself all the information achieved during its usage. For example, lets suppose you have already processed some image samples, obtaining some statistics about them, and now you want to fit a linear model over those statistics. In this case `my.object` already *contains* the image samples statistics and you can fit the model just using:
 
     my.object$fit.model(<your fitting parameters>)
 
-The point here is, you don't have to keep a R variable holding the image statistics. That information is *inside* `my.object`, so you can just trigger the `fit.model()` function, and also the result of the model fitting, is now is also inside the object. Again, you don't need to keep it in other R variable.
+The point here is, you don't have to keep a R variable holding the image statistics. That information is kept *inside* `my.object`, so you can just trigger the `fit.model()` function. Also the result of the model fitting is now also inside the object. Again, you don't need to keep the fitted models in other R variables.
+
+As a final example, lets suppose you want to plot the image samples statistics, and the predictions from the fitted model. As the fitted model and the image statistics are kept inside the object, you can just call the plotting function and focus just about the plot. i.e. you don't have to use or provide the statistics and the fitted model as arguments to the plotting function.
+
+    my.object$plot(<your plotting parameters>)
+
+Finally, you can save the object. In this case you use a package function, not one in the object.
+
+```R
+# Save the my.object in a file named "my.object"
+imgnoiser.save(my.object)
+```
+Tomorrow, in another R session, you can continue your study where you left it, loading the saved object:
+
+```R
+# Load the saved object from a file named "my.object"
+the.object <- imgnoiser.load('path/to/my.object')
+```
+
+Of course, you can share your findings with your pal sending to him the object file.
