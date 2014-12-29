@@ -91,11 +91,13 @@ instance object. This way the output of the `vvm$new()` function is a
 Once we have an object of the class, we can access to the class
 functions and variables through that particular object. For example:
 
+```R
     # Create an 'vvm' instance object and save it in the 'my.vvm.object' variable
     my.vvm.object <- vvm.new()
     # Starting from here we access to all the class functions and variables using the
     # instance object:
     my.vvm.object$digest('crop_', 40)
+```
 
 Of course, we can create many instances, for the processing of the same
 or different image samples.
@@ -105,17 +107,22 @@ image samples have the RGGB pattern for the layout of the photosites
 color filters. You can get detailed information about the `vvm$new()`
 function parameters with the command:
 
+```R
     help('vvm$new')
+```
 
 We will save our instance object in the `my.vvm` variable.
 
+```R
     my.vvm <- vvm$new(has.RGGB.pattern = TRUE)
+```
 
 If we *print* this variable, we will get --in a nice style-- a list of
 its members. Those are the class members you can use, with exception of
 those whose name start with a period `.` which are meant for internal
 use only.
 
+```R
     my.vvm
     #> <vvm>
     #>   Public:
@@ -134,6 +141,7 @@ use only.
     #>     print.model.summary: function
     #>     remove.model: function
     #>     var.df: active binding
+```
 
 Notice in the above list, there are some elements with the "active
 binding" tag. We will call them object variables or just variables. We
@@ -169,11 +177,13 @@ done. If that option is `FALSE`, as we will use for this example, at the
 end of the processing, the function will print a message about how many
 image samples were processed.
 
+```R
     # Turn off the progress bar
     imgnoiser.option('show.progress', FALSE)
     # The image files are in the './samples/' folder
     my.vvm$digest('crop_', 240, './samples/')
     #> 240 image samples were successfully processed.
+```
 
 Getting the Computed Values
 ===========================
@@ -187,8 +197,10 @@ Variance Result
 
 We can get the resulting *variance* reading the `vvm$var.df` variable.
 
+```R
     # Get the computed variance
     head(my.vvm$var.df)
+```
 
 <table>
 <caption><strong>Variance and Mean results</strong></caption>
@@ -255,8 +267,10 @@ variance of both green channels --also-- computed as a single whole.
 Now we can plot the data showing the relationship between the `var` and
 the `mean` variables for each `channel`.
 
+```R
     # Plot the data in the standard model
     my.vvm$plot()
+```
 
 ![the standard model](https://github.com/oscardelama/imgnoiser/blob/master/docs/vvm-introduction/img-1.png)
 
@@ -276,8 +290,10 @@ channels whose *covariance* is shown in the `cov` column. All the other
 columns have the same meaning as in the *variance* data in the
 `vvm$var.df` variable we saw above.
 
+```R
     # Get the computed covariance
     head(my.vvm$cov.df)
+```
 
 <table>
 <caption><strong>Covariance result</strong></caption>
