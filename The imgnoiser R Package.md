@@ -1,4 +1,4 @@
-The *imgnoiser* (IMaGe NOISE R) package contains tools supporting the measurement, analysis and characterization of raw image noise from digital CMOS sensor cameras. The aim of the package is automatize as possible mot of those procedures so you can focus in the interpretation and analysis of it results.
+The *imgnoiser* (IMaGe NOISE R) package contains tools supporting the measurement, analysis and characterization of raw image noise from digital CMOS sensor cameras. The aim of the package is automatize as possible mot of those procedures so you can focus on the interpretation and analysis of its results.
 
 Brief Introduction to the Class usage
 --------------------------------------
@@ -30,4 +30,11 @@ Tomorrow, in another R session, you can continue your study where you left it, l
 the.object <- imgnoiser.load('path/to/my.object')
 ```
 
-Of course, you can share your findings with your pal sending to him the object file.
+Of course, you can share your findings with your pal, sending to him the object file.
+
+The *imgnoiser* classes
+-----------------------
+The main procedures to process the raw image samples are encapsulated in the classes *vvm* (acronym of Var Versus Mean) and *hvdvm* (from Half-Var-delta versus Mean). However most of their services are common to both of them. You can read an introduction to those techniques in the following *wiki* pages:
+
+* [Introduction to the *vvm* class](https://github.com/oscardelama/imgnoiser/wiki/vvm-Class-Introduction)
+* [Introduction to the *hvdvm* class](https://github.com/oscardelama/imgnoiser/wiki/hvdvm-Class-Introduction)
