@@ -60,11 +60,11 @@ variance of the photosites values as the dependent (or predicted)
 variable. The corresponding pair of variance and mean photosite value is
 called an observation.
 
-Unfortunately, for the observations we will collect, the phosistes
+Unfortunately, for the observations we will collect, the photosite
 values variance is
 [*heteroscedastic*](http://en.wikipedia.org/wiki/Heteroscedasticity)
-with respect to their mean. In particular the variance of the phosites
-variances increases linearly with their mean. In other words, with
+with respect to their mean. @@ In particular the photosite
+variance increases linearly with their mean. In other words, with
 higher mean there is greater uncertainty about where the fitted model
 should pass in the variance/mean space.
 
@@ -194,7 +194,7 @@ Now we have a sample file which can be processed by `imgnoiser` classes.
 Sample Borders and Channel Identification
 =========================================
 
-Most digital DSLR camera sensors contain a 2x2 pixel block (Bayer
+Most digital camera sensors @@ (DSLR ) contain a 2x2 pixel block (Bayer
 filter) repeated along its surface. That's the kind of sensor expected
 by the `imgnoiser` package. In generic terms it is said those blocks are
 composed by channels. However, starting from the image top left corner,
@@ -210,7 +210,7 @@ for obvious reasons.
     |       
 
 From now on, we will suppose this is also the pattern in your camera. If
-you dont know for sure if that is the case, you can google it, or you
+you don't know for sure if that is the case, you can google it, or you
 can shot a white surface and inspect the resulting raw image, for
 example using Dcraw as described above. The pixels with the two top
 highest values will correspond to the green photosites, the following
@@ -229,7 +229,7 @@ Depending on how many pixels you left above and at the left of your
 samples, this pattern will also repeat from the top left corner of your
 samples or not. If you left an even number of pixels above and at the
 left of your samples, the pattern will repeat exactly into your samples
-and that is practice we recommend to avoid confusions. Be aware about
+and that is practice we recommend to avoid confusions. Be aware @@ of
 the coordinates of the pixels origin in the software you use. If it is
 (0,0), even coordinates value will align the sample with the image
 pattern, but if it is (1,1) you will need to use odd coordinate values.
