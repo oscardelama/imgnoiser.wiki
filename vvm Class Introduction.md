@@ -511,5 +511,3 @@ Plot a fitted model and its source data.
 ```
 
 &crarr;
-
-&crarr;
