@@ -365,12 +365,12 @@ new
 Create a new instance of the vvm class.
 
 ```R
-    new(
-      channel.labels = imgnoiser.option("channel.labels"),
-      green.channels = imgnoiser.option("green.channels"),
-      has.RGGB.pattern = imgnoiser.option("has.RGGB.pattern"),
-      avg.green.label = imgnoiser.option("avg.green.channel.label")
-    )
+new(
+  channel.labels = imgnoiser.option("channel.labels"),
+  green.channels = imgnoiser.option("green.channels"),
+  has.RGGB.pattern = imgnoiser.option("has.RGGB.pattern"),
+  avg.green.label = imgnoiser.option("avg.green.channel.label")
+)
 ```
 
 digest
@@ -379,12 +379,12 @@ digest
 Compute and collect statistics from the raw images files.
 
 ```R
-    digest(
-      img.file.name = stop("The 'img.file.name' argument is required"),
-      img.file.count = NULL,
-      file.path = "./",
-      img.file.name.ext = ".fit"
-    )
+digest(
+  img.file.name = stop("The 'img.file.name' argument is required"),
+  img.file.count = NULL,
+  file.path = "./",
+  img.file.name.ext = ".fit"
+)
 ```
 
 var.df
@@ -393,7 +393,7 @@ var.df
 Get the resulting noise variance data.
 
 ```R
-    var.df
+var.df
 ```
 
 cov.df
@@ -402,7 +402,25 @@ cov.df
 Get the resulting noise covariance data.
 
 ```R
-    cov.df
+cov.df
+```
+
+channel.labels
+--------------
+
+Get the channel labels.
+
+```R
+channel.labels
+```
+
+green.channels
+--------------
+
+Get the green channels indices.
+
+```R
+green.channels
 ```
 
 fit.model
@@ -411,14 +429,14 @@ fit.model
 Fit a model to the noise data.
 
 ```R
-    fit.model(
-      model.name = imgnoiser.option("fit.model.name"),
-      model.family = imgnoiser.option("fit.model.family"),
-      degree = 2L,
-      formula = NULL,
-      model.data.name = imgnoiser.option("fit.model.data"),
-      ...
-    )
+fit.model(
+  model.name = imgnoiser.option("fit.model.name"),
+  model.family = imgnoiser.option("fit.model.family"),
+  degree = 2L,
+  formula = NULL,
+  model.data.name = imgnoiser.option("fit.model.data"),
+  ...
+)
 ```
 
 print.model.summary
@@ -427,11 +445,11 @@ print.model.summary
 Print a fitted model summary.
 
 ```R
-    print.model.summary(
-      model.name = imgnoiser.option("fit.model.name"),
-      select = NULL,
-      ...
-    )
+print.model.summary(
+  model.name = imgnoiser.option("fit.model.name"),
+  select = NULL,
+  ...
+)
 ```
 
 get.model.predictions
@@ -440,9 +458,9 @@ get.model.predictions
 Get the values predicted by a fitted model.
 
 ```R
-    get.model.predictions(
-      model.name = imgnoiser.option("fit.model.name")
-    )
+get.model.predictions(
+  model.name = imgnoiser.option("fit.model.name")
+)
 ```
 
 get.model
@@ -451,10 +469,10 @@ get.model
 Get a fitted model object.
 
 ```R
-    get.model(
-      model.name = imgnoiser.option("fit.model.name"),
-      select = NULL
-    )
+get.model(
+  model.name = imgnoiser.option("fit.model.name"),
+  select = NULL
+)
 ```
 
 exists.model
@@ -463,9 +481,18 @@ exists.model
 Find if a model with a given name has already been fitted.
 
 ```R
-    exists.model(
-      model.name = imgnoiser.option("fit.model.name")
-    )
+exists.model(
+  model.name = imgnoiser.option("fit.model.name")
+)
+```
+
+model.list
+-----------
+
+Get a list with the fitted models.
+
+```R
+model.list
 ```
 
 remove.model
@@ -474,9 +501,9 @@ remove.model
 Remove a fitted model.
 
 ```R
-    remove.model(
-      model.name = stop("A model name argument is required.")
-    )
+remove.model(
+  model.name = stop("A model name argument is required.")
+)
 ```
 
 Plot
@@ -485,20 +512,20 @@ Plot
 Plot a fitted model and its source data.
 
 ```R
-    plot(
-      model.name = FALSE,
-      obs = TRUE,
-      print = TRUE,
-      fit = TRUE,
-      confid = FALSE,
-      main = NA,
-      subt = NA,
-      xlab = NA,
-      ylab = NA,
-      xlim = NULL,
-      ylim = NULL,
-      warnings = FALSE
-    )
+plot(
+  model.name = FALSE,
+  obs = TRUE,
+  print = TRUE,
+  fit = TRUE,
+  confid = FALSE,
+  main = NA,
+  subt = NA,
+  xlab = NA,
+  ylab = NA,
+  xlim = NULL,
+  ylim = NULL,
+  warnings = FALSE
+)
 ```
 
 &crarr;
