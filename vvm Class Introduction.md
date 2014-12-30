@@ -21,7 +21,7 @@ Table of Contents
     * [Covariance Result](#covariance-result)
 - [Usage of other *vvm* functions](#other-vvm-functions)
 - [Summary of *vvm* Members](#summary-of-vvm-members)
-----
+- - - - 
 
 The *vvm* Technique
 ===================
