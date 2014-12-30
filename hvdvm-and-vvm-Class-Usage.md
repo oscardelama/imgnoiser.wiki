@@ -22,7 +22,8 @@ Table of Contents
 - [Plotting](#Plotting)
 - [Persistence](#Persistence)
 
-----
+- - - - 
+
 Getting Help about a Class Components
 =====================================
 
