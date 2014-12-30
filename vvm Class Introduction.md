@@ -19,8 +19,8 @@ Table of Contents
 - [Getting the Computed Values](#getting-the-computed-values)
     * [Variance Result](#variance-result)
     * [Covariance Result](#covariance-result)
-- [Other *vvm* functions](#other-vvm-functions)
-
+- [Usage of other *vvm* functions](#other-vvm-functions)
+- [Summary of `vvm` Members](#summary-of-vvm-members)
 ----
 
 The *vvm* Technique
@@ -351,5 +351,164 @@ Other *vvm* functions
 There are more `vvm` class functions you can call from your class
 object, they are introduced in the [*"hvdvm and vvm Class Usage"*
 vignette](hvdvm-and-vvm-usage.html).
+
+Summary of `vvm` Members
+========================
+
+You can get this summary issuing the R command `help('vvm')`. However,
+the format in that help is not as easy to read like this.
+
+new
+---
+
+Create a new instance of the vvm class.
+
+```R
+    new(
+      channel.labels = imgnoiser.option("channel.labels"),
+      green.channels = imgnoiser.option("green.channels"),
+      has.RGGB.pattern = imgnoiser.option("has.RGGB.pattern"),
+      avg.green.label = imgnoiser.option("avg.green.channel.label")
+    )
+```
+
+digest
+------
+
+Compute and collect statistics from the raw images files.
+
+```R
+    digest(
+      img.file.name = stop("The 'img.file.name' argument is required"),
+      img.file.count = NULL,
+      file.path = "./",
+      img.file.name.ext = ".fit"
+    )
+```
+
+var.df
+------
+
+Get the resulting noise variance data.
+
+```R
+    var.df
+```
+
+cov.df
+------
+
+Get the resulting noise covariance data.
+
+```R
+    cov.df
+```
+
+photo.conditions.df
+-------------------
+
+Get the distinct photographic conditions.
+
+```R
+    photo.conditions.df
+```
+
+fit.model
+---------
+
+Fit a model to the noise data.
+
+```R
+    fit.model(
+      model.name = imgnoiser.option("fit.model.name"),
+      model.family = imgnoiser.option("fit.model.family"),
+      degree = 2L,
+      formula = NULL,
+      model.data.name = imgnoiser.option("fit.model.data"),
+      ...
+    )
+```
+
+print.model.summary
+-------------------
+
+Print a fitted model summary.
+
+```R
+    print.model.summary(
+      model.name = imgnoiser.option("fit.model.name"),
+      select = NULL,
+      ...
+    )
+```
+
+get.model.predictions
+---------------------
+
+Get the values predicted by a fitted model.
+
+```R
+    get.model.predictions(
+      model.name = imgnoiser.option("fit.model.name")
+    )
+```
+
+get.model
+---------
+
+Get a fitted model object.
+
+```R
+    get.model(
+      model.name = imgnoiser.option("fit.model.name"),
+      select = NULL
+    )
+```
+
+exists.model
+------------
+
+Find if a model with a given name has already been fitted.
+
+```R
+    exists.model(
+      model.name = imgnoiser.option("fit.model.name")
+    )
+```
+
+remove.model
+------------
+
+Remove a fitted model.
+
+```R
+    remove.model(
+      model.name = stop("A model name argument is required.")
+    )
+```
+
+Plot
+----
+
+Plot a fitted model and its source data.
+
+```R
+    plot(
+      model.name = FALSE,
+      obs = TRUE,
+      print = TRUE,
+      fit = TRUE,
+      confid = FALSE,
+      main = NA,
+      subt = NA,
+      xlab = NA,
+      ylab = NA,
+      xlim = NULL,
+      ylim = NULL,
+      warnings = FALSE
+    )
+```
+
+&crarr;
 
 &crarr;
