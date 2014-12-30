@@ -405,15 +405,6 @@ Get the resulting noise covariance data.
     cov.df
 ```
 
-photo.conditions.df
--------------------
-
-Get the distinct photographic conditions.
-
-```R
-    photo.conditions.df
-```
-
 fit.model
 ---------
 
