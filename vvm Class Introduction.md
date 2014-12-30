@@ -357,7 +357,7 @@ Summary of `vvm` Members
 ========================
 
 You can get this summary issuing the R command `help('vvm')`. However,
-the format in that help is not as easy to read like this.
+the format in that help is not as easy to read like this one.
 
 new
 ---
