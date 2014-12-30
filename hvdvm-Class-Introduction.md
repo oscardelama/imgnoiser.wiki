@@ -741,7 +741,7 @@ Summary of `hvdvm` Members
 You can get this summary issuing the R command `help('vvm')`. However,
 the format in that help is not as easy to read like this on.
 
-new
+new()
 ---
 
 Create a new instance of the vvm class.
@@ -755,7 +755,7 @@ new(
 )
 ```
 
-digest
+digest()
 ------
 
 Compute and collect statistics from the raw images files.
@@ -814,7 +814,7 @@ Get the green channels indices.
 green.channels
 ```
 
-fit.model
+fit.model()
 ---------
 
 Fit a model to the noise data.
@@ -830,7 +830,7 @@ fit.model(
 )
 ```
 
-print.model.summary
+print.model.summary()
 -------------------
 
 Print a fitted model summary.
@@ -843,7 +843,7 @@ print.model.summary(
 )
 ```
 
-get.model.predictions
+get.model.predictions()
 ---------------------
 
 Get the values predicted by a fitted model.
@@ -854,7 +854,7 @@ get.model.predictions(
 )
 ```
 
-get.model
+get.model()
 ---------
 
 Get a fitted model object.
@@ -866,7 +866,7 @@ get.model(
 )
 ```
 
-exists.model
+exists.model()
 ------------
 
 Find if a model with a given name has already been fitted.
@@ -886,7 +886,7 @@ Get a list with the fitted models.
 model.list
 ```
 
-remove.model
+remove.model()
 ------------
 
 Remove a fitted model.
@@ -897,7 +897,7 @@ remove.model(
 )
 ```
 
-Plot
+Plot()
 ----
 
 Plot a fitted model and its source data.
