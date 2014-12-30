@@ -506,7 +506,7 @@ remove.model(
 )
 ```
 
-Plot()
+plot()
 ----
 
 Plot a fitted model and its source data.
