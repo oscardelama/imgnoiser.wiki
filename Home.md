@@ -1,7 +1,7 @@
 The imgnoiser R Package
 ========================
 
-The *imgnoiser* (IMaGe NOISE) R package contains tools aimed to the measurement, analysis and characterization of raw image noise from digital CMOS sensor cameras. The focus of the package is automatize as possible most of those procedures so you can focus on the interpretation and analysis of its results.
+The *imgnoiser* (IMaGe NOISE) R package contains tools for the measurement, analysis and characterization of raw image noise from digital CMOS sensor cameras. The focus of the package is automatize as possible most of those procedures so you can focus on the interpretation and analysis of its results.
 
 Brief Introduction to R Class usage
 --------------------------------------
