@@ -14,7 +14,7 @@ Then from now on, the `my.object` created class instance (also called *class obj
 
     my.object$fit.model(<your fitting parameters>)
 
-The point here is, you don't have to keep a R variable holding the image statistics. That information is kept *inside* `my.object`, so you can just trigger the `fit.model()` function. Also the result of the model fitting is now also inside the object. Again, you don't need to keep the fitted models in other R variables.
+The point here is, you don't have to keep a R variable holding the image statistics. That information is kept *inside* `my.object`, so you can just trigger the `fit.model()` function. Also, the result of the model fitting is now also inside the object. Again, you don't need to keep the fitted models in other R variables.
 
 As a final example, lets suppose you want to plot the image samples statistics, and the predictions from the fitted model. As the fitted model and the image statistics are kept inside the object, you can just call the plotting function and focus just about the plot. i.e. you don't have to use or provide the statistics and the fitted model as arguments to the plotting function.
 
