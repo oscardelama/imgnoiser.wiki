@@ -34,8 +34,8 @@ of the *Mean*.
 
 In this relationship, the quadratic term is caused by the PRNU (pixel
 response non uniformity). The PRNU term means that every sensor
-photosite, even when exposed to exactly the same ligh intensity, does
-not response exactly in the same way, producing different pixel values
+photosite, even when exposed to exactly the same light intensity, does
+not have exactly the same response, producing different pixel values
 causing image noise.
 
 The linear term in the *Variance Versus Mean* (`vvm`) relationship is
@@ -79,28 +79,28 @@ The letter case is irrelevant for the file name extension.
 Creating a *vvm* Instance
 =========================
 
-To use of the `vvm` class, and in general any other classes in the
-package. We need first to create an instance of the class, which is done
+To use of the `vvm` class, and in general any other class in the
+package, we need first to create an instance of the class, which is done
 calling the `vvm$new()` function. This function name --for instance
-creation-- is standardized; so, every class contains this function. For
+creation-- is standardized; by default, every class contains this function. For
 example, there are the `vvm$new()` and `hvdvvm$new()` functions.
 
 The return value of this `new()` function is what is called a class
 instance object. This way the output of the `vvm$new()` function is a
-`vvm` instance object.
+`vvm` instance object or just an *object* for short.
 
 Once we have an object of the class, we can access to the class
 functions and variables through that particular object. For example:
 
 ```R
-    # Create an 'vvm' instance object and save it in the 'my.vvm.object' variable
-    my.vvm.object <- vvm.new()
-    # Starting from here we access to all the class functions and variables using the
-    # instance object:
-    my.vvm.object$digest('crop_', 40)
+  # Create an 'vvm' instance object and save it in the 'my.vvm.object' variable
+  my.vvm.object <- vvm.new()
+  # Starting from here we access to all the class functions and variables using the
+  # instance object:
+  my.vvm.object$digest('crop_', 40)
 ```
 
-Of course, we can create many instances, for the processing of the same
+Of course, we can create many instance objects, for the processing of the same
 or different image samples.
 
 We will create and save an instance of the `vvm` class assuming our
@@ -109,44 +109,56 @@ color filters. You can get detailed information about the `vvm$new()`
 function parameters with the command:
 
 ```R
-    help('vvm$new')
+  help('vvm$new')
 ```
 
 We will save our instance object in the `my.vvm` variable.
 
 ```R
-    my.vvm <- vvm$new(has.RGGB.pattern = TRUE)
+  my.vvm <- vvm$new(has.RGGB.pattern = TRUE)
 ```
 
-If we *print* this variable, we will get --in a nice style-- a list of
-its members. Those are the class members you can use, with exception of
-those whose name start with a period `.` which are meant for internal
-use only.
+If we *print* this variable, we will get a list of its components, making us 
+remember what we can do with the object. 
 
 ```R
-    my.vvm
-    #> <vvm>
-    #>   Public:
-    #>     .pack: function
-    #>     .unpack: function
-    #>     channel.labels: active binding
-    #>     cov.df: active binding
-    #>     digest: function
-    #>     exists.model: function
-    #>     fit.model: function
-    #>     get.model: function
-    #>     get.model.predictions: function
-    #>     initialize: function
-    #>     model.list: active binding
-    #>     plot: function
-    #>     print.model.summary: function
-    #>     remove.model: function
-    #>     var.df: active binding
+my.vvm
+#> <vvm>
+#>   function:
+#>     digest()
+#>     digest.rgb()
+#>     exists.model()
+#>     fit.model()
+#>     get.model()
+#>     get.model.predictions()
+#>     initialize()
+#>     plot()
+#>     print()
+#>     print.model.summary()
+#>     remove.model()
+#>   variable:
+#>     channel.labels
+#>     cov.df
+#>     green.channels
+#>     merged.var.cov.df
+#>     model.list
+#>     RGGB.indices
+#>     var.df
+#>     wide.var.df
 ```
 
-Notice in the above list, there are some elements with the "active
-binding" tag. We will call them object variables or just variables. We
-will explain their use along this document.
+Notice in the above list, there are some components listed as "variables", technically 
+they are "active bindings", but as they behave like variables we call them that way.
+
+For example, the `vvm` class includes the `var.df` variable containing a data frame with noise information. As usual, we can access to that component through the class object, `my.var` in our examples. As any R variable, we can 'read' the value in the object-variable to pass it to other functions, to other variable or in a expression:
+
+    my.var <- my.object$var.df
+    some_result <- some_function(..., my.object$var.df)
+
+In the `imgnoiser` package most of those variables are read-only. However, technically its is possible to write or set values on them:
+
+    my.var$some.variable <- some.value
+
 
 Digesting the Image Samples
 ===========================
