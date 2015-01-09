@@ -54,26 +54,31 @@ If you don't recall which functions are available in a class instance,
 just "print" it and you will get a list of the class members.
 
 ```R
-    my.vvm <- vvm$new()
-    # This command will 'print' the instance
-    my.vvm
-    #> <vvm>
-    #>   Public:
-    #>     .pack: function
-    #>     .unpack: function
-    #>     channel.labels: active binding
-    #>     cov.df: active binding
-    #>     digest: function
-    #>     exists.model: function
-    #>     fit.model: function
-    #>     get.model: function
-    #>     get.model.predictions: function
-    #>     initialize: function
-    #>     model.list: active binding
-    #>     plot: function
-    #>     print.model.summary: function
-    #>     remove.model: function
-    #>     var.df: active binding
+  my.vvm <- vvm$new()
+  # This command will 'print' the instance
+  my.vvm
+  #> <vvm>
+  #>   function:
+  #>     digest()
+  #>     digest.rgb()
+  #>     exists.model()
+  #>     fit.model()
+  #>     get.model()
+  #>     get.model.predictions()
+  #>     initialize()
+  #>     plot()
+  #>     print()
+  #>     print.model.summary()
+  #>     remove.model()
+  #>   variable:
+  #>     channel.labels
+  #>     cov.df
+  #>     green.channels
+  #>     merged.var.cov.df
+  #>     model.list
+  #>     RGGB.indices
+  #>     var.df
+  #>     wide.var.df
 ```
 
 The components whose name start with a period `.` are intended for
