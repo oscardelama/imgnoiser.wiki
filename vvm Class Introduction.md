@@ -152,12 +152,12 @@ they are "active bindings", but as they behave like variables we call them that 
 
 For example, the `vvm` class includes the `var.df` variable containing a data frame with noise information. As usual, we can access to that component through the class object, `my.var` in our examples. As any R variable, we can 'read' the value in the object-variable to pass it to other functions, to other variable or in a expression:
 
-    my.var <- my.vvm$var.df
+    some_var <- my.vvm$var.df
     some_result <- some_function(..., my.vvm$var.df)
 
 In the `imgnoiser` package most of those variables are read-only. However, technically its is possible to write or set values on them, eventually we might end up having some of them.
 
-    my.vvm$some.variable <- some.value
+    my.vvm$some.variable <- some_value
 
 
 Digesting the Image Samples
