@@ -291,36 +291,46 @@ We will save our instance object in the `my.hvdvm` variable.
     my.hvdvm <- hvdvm$new(has.RGGB.pattern = TRUE)
 ```
 
-If we print this variable, we will get --in a nice style-- a list of its
-members. Those are the class members you can use, with exception to
-those whose name start with a period `.` which are meant for internal
-use only.
+If we *print* this variable, we will get a list of its components, helping us 
+to remember what we can do with the object. 
 
 ```R
-    my.hvdvm
-    #> <hvdvm>
-    #>   Public:
-    #>     .pack: function
-    #>     .unpack: function
-    #>     channel.labels: active binding
-    #>     cov.df: active binding
-    #>     digest: function
-    #>     exists.model: function
-    #>     fit.model: function
-    #>     get.model: function
-    #>     get.model.predictions: function
-    #>     initialize: function
-    #>     model.list: active binding
-    #>     photo.conditions.df: active binding
-    #>     plot: function
-    #>     print.model.summary: function
-    #>     remove.model: function
-    #>     var.df: active binding
+my.hvdvm
+#> <hvdvm>
+#>   function:
+#>     digest()
+#>     exists.model()
+#>     fit.model()
+#>     get.model()
+#>     get.model.predictions()
+#>     initialize()
+#>     plot()
+#>     print()
+#>     print.model.summary()
+#>     remove.model()
+#>   variable:
+#>     channel.labels
+#>     cov.df
+#>     green.channels
+#>     merged.var.cov.df
+#>     model.list
+#>     photo.conditions.df
+#>     RGGB.indices
+#>     var.df
+#>     wide.var.df
 ```
 
-Notice in the above list, there are some elements with the "active
-binding" tag. We will call them object variables or just variables. We
-will explain their use along this document.
+Notice in the above list, there are some components listed as "variables", technically 
+they are "active bindings", but as they behave like variables we call them that way.
+
+For example, the `hvdvm` class includes the `cov.df` variable containing a data frame with some noise information. As usual, we can access to that component through the class object, `my.var` in our examples. As any R variable, we can 'read' the value in the object-variable to pass it to other functions, to other variable or in a expression:
+
+    some_var <- my.hvdvm$var.df
+    some_result <- some_function(..., my.hvdvm$var.df)
+
+In the `imgnoiser` package most of those variables are read-only. However, technically its is possible to write or set values on them, eventually we might end up having some of them.
+
+    my.hvdvm$some.variable <- some_value
 
 Digesting the Image Samples
 ===========================
