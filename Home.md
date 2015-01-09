@@ -6,7 +6,7 @@ The *imgnoiser* (IMaGe NOISE) R package contains tools for the measurement, anal
 Brief Introduction to R Class usage
 --------------------------------------
 
-The *imgnoiser* package is developed using R6 classes, which means its usage is slightly different to other R packages, but I am sure you will find this is more convenient for us. You will read more details about this subject in the following *wiki* pages. However, as a fast introduction, lets say you have first to create an instance of a package class with the *new* function. For example, lets create an instance of the *vvm* *imgnoiser* package class. 
+The *imgnoiser* package is developed using R6 classes, which means its usage is slightly different to other R packages. However, I am sure you will find this more convenient. You will read more details about this subject in the following *wiki* pages. However, as a fast introduction, lets say you have first to create an instance of a package class with the *new* function. For example, lets create an instance of the *vvm* *imgnoiser* package class. 
 
      my.object <- vvm$new(<your creation parameters>)
 
