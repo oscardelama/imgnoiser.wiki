@@ -118,8 +118,8 @@ We will save our instance object in the `my.vvm` variable.
   my.vvm <- vvm$new(has.RGGB.pattern = TRUE)
 ```
 
-If we *print* this variable, we will get a list of its components, making us 
-remember what we can do with the object. 
+If we *print* this variable, we will get a list of its components, helping us 
+to remember what we can do with the object. 
 
 ```R
 my.vvm
@@ -152,12 +152,12 @@ they are "active bindings", but as they behave like variables we call them that 
 
 For example, the `vvm` class includes the `var.df` variable containing a data frame with noise information. As usual, we can access to that component through the class object, `my.var` in our examples. As any R variable, we can 'read' the value in the object-variable to pass it to other functions, to other variable or in a expression:
 
-    my.var <- my.object$var.df
-    some_result <- some_function(..., my.object$var.df)
+    my.var <- my.vvm$var.df
+    some_result <- some_function(..., my.vvm$var.df)
 
-In the `imgnoiser` package most of those variables are read-only. However, technically its is possible to write or set values on them:
+In the `imgnoiser` package most of those variables are read-only. However, technically its is possible to write or set values on them, eventually we might end up having some of them.
 
-    my.var$some.variable <- some.value
+    my.vvm$some.variable <- some.value
 
 
 Digesting the Image Samples
