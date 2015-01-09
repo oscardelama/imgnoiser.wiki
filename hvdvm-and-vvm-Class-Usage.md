@@ -81,9 +81,6 @@ just "print" it and you will get a list of the class members.
   #>     wide.var.df
 ```
 
-The components whose name start with a period `.` are intended for
-internal use only, please just ignore them.
-
 Now, if —for example— you want to know more detail about the
 `fit.model()` function, in the above list, —as we saw above— you can
 use:
