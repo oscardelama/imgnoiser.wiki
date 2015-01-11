@@ -208,7 +208,7 @@ following columns.
 The sequence of the columns is not significant and there can be also
 other one. Except for `crop.file.name` the exact values in these
 columns are not important, the procedure will just distinguish the
-differente values in them. For example, `shutter.speed` can contain
+different values in them. For example, `shutter.speed` can contain
 `'1/50'` or `0.02` or just `'50'`.
 
 The names of these columns are required exactly as shown in the list
