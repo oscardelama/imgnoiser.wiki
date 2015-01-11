@@ -183,7 +183,7 @@ image position, an area of 40 pixels of width and 32 pixels of height.
 The system of position coordinates has as origin the image pixel at the top
 left corner as the (0,0) position.
 
-![ImageMagick-Extract](https://github.com/oscardelama/imgnoiser/blob/master/docs/collecting-samples/ImageMagick-Extract.png)
+![ImageMagick-Extract](https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/collecting-samples/ImageMagick-Extract.png)
 
 After the execution of this command, instead of the big file from
 `Dcraw`, we will have one with the same name but with smaller size (3
