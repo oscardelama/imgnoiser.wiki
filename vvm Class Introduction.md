@@ -63,7 +63,7 @@ Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from
 explains how to handle the heteroscedasticity that appear in the
 *Variance Versus Mean* relationship.
 
-Input data for the *vvm* Class {#vvm-input}
+Input data for the *vvm* Class
 ==============================
 
 The input for the `vvm` class are the image sample files coming from raw
@@ -166,23 +166,15 @@ Digesting the Image Samples
 The function that reads and process the image samples in the `vvm` class
 is called `digest()`. We must feed that function with a sequence of
 image samples, prepared as described in the section [*"Input data for
-the vvm Procedure"*](#vvm-input).
+the vvm Procedure"*](#input-data-for-the-vvm-class).
 
-For this example, we have 240 image samples named {`crop_1.fit`,
-`crop_2.fit`, ... `crop_240.fit`} in a folder called 'samples'. The
-image file names have the following name pattern:
+For this example, we have image samples named {`crop_1.fit`, `crop_2.fit`, ... `crop_240.fit`} in a folder called 'samples'. 
 
-    <image file name prefix><image counter>.<file name extension>
-            crop_                 25       .       fit
+The `vvm$digest()` function will receive arguments specifying that set of samples. The `file.name.from` and `file.name.to` parameters are for the alphabetical range of the images file names in a given folder. In this example `crop_1` and `crop_240`, respectively. Notice these arguments are for the base names, i.e. excluding the path and the name extension, which are specified with the `path.to.files` and the `file.name.ext` parameters.
 
-The `vvm$digest()` function will receive those file name pattern
-components as call arguments.
+The file sequence may contain gaps, and the letter case is relevant. All the files found in the given folder within the given range will be processed by the `digest()` function. 
 
-The file name sequence must not contain gaps, there must not be a
-missing file in the sequence. If you have a sequence of file names with
-gaps or just with names not following at all this pattern, you can call
-`vvm$digest()` function using as argument a vector containing those file
-names.
+If you have a set of sample file names not meeting this conditions, you can call the `vvm$digest()` function using as argument for the `file.name.from` parameter a vector containing explicitly the sample file names. The package functions `select.file.range` and `file.name.seq` can help you to build that vector.
 
 When the `show.progress` option is `TRUE` --as it is by default-- a
 progress bar will appear showing you how much of the process was already
