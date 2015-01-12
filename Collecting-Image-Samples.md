@@ -7,13 +7,16 @@ to get meaningful results from the `vvm` and `hvdvm` class. Here we will
 see the setup and considerations to take the photographs and also the
 steps to crop the required image samples.
 
+- - - - 
 Table of Contents
-
+-----------------
 -   [Taking the Photographs](#taking-the-photographs)
     -   [How Many Shots We Should Take](#how-many-shots-we-should-take)
 -   [Cropping the Image Samples with Iris](#cropping-the-image-samples-with-iris)
 -   [Preparing the samples with Dcraw and ImageMagick](#cPreparing-the-samples-with-Dcraw-and-ImageMagick)
 -   [Sample Borders and Channel Identification](#sample-borders-and-channel-identification)
+
+- - - - 
 
 Taking the Photographs
 ======================
