@@ -63,7 +63,7 @@ Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from
 explains how to handle the heteroscedasticity that appear in the
 *Variance Versus Mean* relationship.
 
-Input data for the *vvm* Class
+Input data for the *vvm* Class {#vvm-input}
 ==============================
 
 The input for the `vvm` class are the image sample files coming from raw
@@ -94,10 +94,10 @@ functions and variables through that particular object. For example:
 
 ```R
   # Create an 'vvm' instance object and save it in the 'my.vvm.object' variable
-  my.vvm.object <- vvm.new()
+  my.vvm <- vvm.new()
   # Starting from here we access to all the class functions and variables using the
   # instance object:
-  my.vvm.object$digest('crop_', 40)
+  my.vvm$digest('crop_', 40)
 ```
 
 Of course, we can create many instance objects, for the processing of the same
