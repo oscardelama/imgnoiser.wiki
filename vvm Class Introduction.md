@@ -384,10 +384,28 @@ Compute and collect statistics from the raw images files.
 
 ```R
 digest(
-  img.file.name = stop("The 'img.file.name' argument is required"),
-  img.file.count = NULL,
-  file.path = "./",
-  img.file.name.ext = ".fit"
+  file.name.from  = stop("The 'file.name.from' argument is missing."),
+  file.name.to   = stop("The 'file.name.to' argument is missing."),
+  path.to.files  = './',
+  file.name.ext  = '.pgm'
+)
+```
+
+## digest.to.rgb() ##
+
+Compute and collect statistics from RGB images obtained converting the raw image samples.
+
+```R
+digest.to.rgb(
+  file.name.from  = stop("The 'file.name.from' argument is missing."),
+  file.name.to   = stop("The 'file.name.to' argument is missing."),
+  path.to.files  = './',
+  file.name.ext  = '.pgm',
+  is.neutral = FALSE,
+  map.to.rgb = NULL,
+  rgb.scale = 255,
+  rgb.labels = imgnoiser.option('rgb.labels'),
+  tone.curve = imgnoiser.option('tone.curve.id'),
 )
 ```
 
@@ -407,6 +425,23 @@ Get the resulting noise covariance data.
 
 ```R
 cov.df
+```
+
+merged.var.cov.df
+------------------
+
+Get the resulting noise variance and covariance merged data.
+
+```R
+merged.var.cov.df
+```
+wide.var.df 
+-----------
+
+Get the resulting noise variance data in a wide format.
+
+```R
+wide.var.df
 ```
 
 channel.labels
