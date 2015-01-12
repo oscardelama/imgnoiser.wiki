@@ -128,7 +128,7 @@ column names:
 <th align="center">crop.file.name</th>
 <th align="center">photo.file.name</th>
 <th align="center">lighting</th>
-<th align="center">ISO</th>
+<th align="center">iso</th>
 <th align="right">shutter.speed</th>
 <th align="center">aperture</th>
 <th align="right">focal.length</th>
@@ -200,7 +200,7 @@ following columns.
 
 -   `crop.file.name`
 -   `lighting`
--   `ISO`
+-   `iso`
 -   `shutter.speed` (exposition time)
 -   `aperture`
 -   `focal.length`
@@ -350,7 +350,7 @@ this:
 <th align="center">crop.file.name</th>
 <th align="center">photo.file.name</th>
 <th align="center">lighting</th>
-<th align="center">ISO</th>
+<th align="center">iso</th>
 <th align="right">shutter.speed</th>
 <th align="center">aperture</th>
 <th align="right">focal.length</th>
@@ -422,7 +422,7 @@ The `.csv` file must include the following columns:
 
 -   `crop.file.name`
 -   `lighting`
--   `ISO`
+-   `iso`
 -   `shutter.speed`
 -   `aperture`
 -   `focal.length`
@@ -554,7 +554,7 @@ We can get the different photographic conditions reading the
 <tr class="header">
 <th align="center">cond</th>
 <th align="center">lighting</th>
-<th align="center">ISO</th>
+<th align="center">iso</th>
 <th align="right">shutter.speed</th>
 <th align="center">aperture</th>
 <th align="right">focal.length</th>
