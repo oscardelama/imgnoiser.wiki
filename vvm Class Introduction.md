@@ -384,7 +384,7 @@ Compute and collect statistics from the raw images files.
 
 ```R
 digest(
-  file.name.from  = stop("The 'file.name.from' argument is missing."),
+  file.name.from = stop("The 'file.name.from' argument is missing."),
   file.name.to   = stop("The 'file.name.to' argument is missing."),
   path.to.files  = './',
   file.name.ext  = '.pgm'
@@ -397,7 +397,7 @@ Compute and collect statistics from RGB images obtained converting the raw image
 
 ```R
 digest.to.rgb(
-  file.name.from  = stop("The 'file.name.from' argument is missing."),
+  file.name.from = stop("The 'file.name.from' argument is missing."),
   file.name.to   = stop("The 'file.name.to' argument is missing."),
   path.to.files  = './',
   file.name.ext  = '.pgm',
