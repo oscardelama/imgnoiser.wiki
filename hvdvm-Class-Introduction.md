@@ -650,7 +650,7 @@ the `mean` variables for each `channel`.
     my.hvdvm$plot(warnings=TRUE)
 ```
 
-![hvdvm standard model](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-introduction/img-1.png)
+![hvdvm standard model](https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-introduction/img-1.png)
 
 We will see later the use of the plot function in more detail.
 
