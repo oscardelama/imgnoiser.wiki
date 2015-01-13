@@ -872,7 +872,7 @@ As we already saw, this is the one with the same name as the
     my.obj$plot(model.name = TRUE)
 ```
 
-![the 'standard' model](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-and-vvm-usage/img-1.png)
+![the 'standard' model](https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-and-vvm-usage/img-1.png)
 
 For the `model.name` parameter, instead of TRUE, you can use the name of
 the fitted model you want to plot.
@@ -930,7 +930,7 @@ same title, `y` axis label and legend.
                  )
 ```
 
-![Two plots sharing title, y label and legend](https://github.com/oscardelama/imgnoiser/blob/master/docs/hvdvm-and-vvm-usage/img-2.png)
+![Two plots sharing title, y label and legend](https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-and-vvm-usage/img-2.png)
 
 Now we can clearly notice how the OLS linear regression, misses the data
 trend close to the origin, while the weighted one correctly follows it.
