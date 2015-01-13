@@ -647,7 +647,7 @@ the `mean` variables for each `channel`.
 
 ```R
     # Plot the data in the standard model
-    my.hvdvm$plot(warnings=TRUE)
+    my.hvdvm$plot()
 ```
 
 ![hvdvm standard model](https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-introduction/img-1.png)
