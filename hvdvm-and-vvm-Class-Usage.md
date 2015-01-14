@@ -103,7 +103,7 @@ documentation of the `hvdvm` class components. The same applies to the
 Introduction to Model Fitting
 =============================
 
-The concept of model in the `imgnoiser` package involves two concepts:
+The notion of model in the `imgnoiser` package involves two concepts:
 
 1.  *Model Data*: The specific data which will be used as the
     observations over which we want to fit a model.
@@ -116,16 +116,14 @@ Model Data Source
 Actually, only one data source exists by default and its called the
 standard data model and its named `std.var`. This model comes from the
 *variance* result we got after calling to the `hvdvm$digest()` function.
-More precisely, the `std.var` data model contains part of the data we
-get reading the `my.obj$var.df` variable. In this standard model, `mean`
-is the predictor variable (x) and `var` is the predicted one; and this
-pair of (x, y) observations are grouped by `channel`.
 
-You can add more data models at your taste by changing the
+Actually &mdash;by default&mdash; only one *model data source* exists and its named `std.var`. This model comes from the noise *variance* result we get after calling to the either of the `digest()` function, in the `vvm` or the `hvdvm` class. In particular, the `std.var` data model contains data from the `var.df` variable, where `mean` is the predictor variable (x) and `var` is the predicted one (y). This observations are grouped by `channel`.
+
+You can add more data models at your will by changing the
 `get.model.predictions` option value.
 
-When a function requires, as an argument (`model.data.name`), the name
-of a data source, by default, it will use the `fit.model.data` option
+When a function requires, as an argument the name
+of a *model data source*, by default, it will use the `fit.model.data` option
 value, which as you might guess, by default, is `std.var`.
 
 Unless you provide more models, leave the default value for those
