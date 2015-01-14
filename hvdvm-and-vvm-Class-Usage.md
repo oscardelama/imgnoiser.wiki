@@ -676,20 +676,9 @@ Model Objects
 The R functions that actually fit the models, like `lm()` or `lmrob()`,
 return an object which can be used in other R functions supporting them.
 
-As a trivial example, lets say we want to predict the *variance* (`var`
-variable), according to our `standard` regression, for the `Blue`
-channel, corresponding to `mean` values between `1,000` to `2,000` in
-steps of `100` (like `1000`, `1100`, ..., `2000`) .
+For example, the function `car::avPlots()` *Added-Variable Plots* constructs and plots added-variable (also called partial-regression) models as an analysis tool to check the good fitness of each component in a linear model. We can use that function to find out if the linear and quadratic component `mean` component in the `vvm` models have a good fitness. However, to be able to do that, we need the object returned by the fitting functions we mentioned above.
 
-As the prediction for those specific `mean` values are not available
-through the `my.obj$get.model.predictions()` function, we have to
-compute them using the model object as argument for the `predict()`
-function.
-
-The function `my.obj$get.model()` returns a list with the model objects
-for all the channels fitted in a given model. As usual, without any
-argument, this function returns the model objects for the `standard`
-model.
+The function `get.model()` returns a list with the model objects for every fitted channels in a given model. As with the `print.model.summary()` function, we can select (`select` parameter) the channel(s) whose model we want, and as usual, if we don't provide a model name the one in the `fit.model.name` option value will be used.
 
 ```R
     # Get a list with the 'standard' model fitting objects
@@ -700,51 +689,13 @@ model.
     #> [1] "Red"       "Green R"   "Green B"   "Blue"      "Green Avg"
 ```
 
-Now we can use the `Blue` channel model object to compute our desired
-predictions.
+Now we can use the `Red` channel model object to check it with the `avPlots()` function.
 
 ```R
-    preds.mean <- data.frame(mean=seq(1000, 2000, by=100))
-    # Get the predictions for the Blue channel using the corresponding model object
-    preds.var <- predict(std.model[['Blue']], newdata=preds.mean)
-    preds <- data.frame(preds.mean, var=preds.var)
+car::avPlots(std.model[['Red']])
 ```
 
-<table>
-<caption><strong>Customized Model Predictions</strong></caption>
-<thead>
-<tr class="header">
-<th align="center">mean</th>
-<th align="center">var</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="center">1000</td>
-<td align="center">497.2</td>
-</tr>
-<tr class="even">
-<td align="center">1100</td>
-<td align="center">548.3</td>
-</tr>
-<tr class="odd">
-<td align="center">1200</td>
-<td align="center">599.4</td>
-</tr>
-<tr class="even">
-<td align="center">1300</td>
-<td align="center">650.5</td>
-</tr>
-<tr class="odd">
-<td align="center">1400</td>
-<td align="center">701.7</td>
-</tr>
-<tr class="even">
-<td align="center">1500</td>
-<td align="center">753.0</td>
-</tr>
-</tbody>
-</table>
+![avPlots]((https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-and-vvm-usage/vvm-model-obj-to-avPlots.png))
 
 The `my.obj$get.model()` function has a `select` parameter to get a list
 with only selected models, i.e. for specific channels. We can select the
