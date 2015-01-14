@@ -695,7 +695,7 @@ Now we can use the `Red` channel model object to check it with the `avPlots()` f
 car::avPlots(std.model[['Red']])
 ```
 
-![avPlots]((https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-and-vvm-usage/vvm-model-obj-to-avPlots.png))
+![avPlots](https://github.com/oscardelama/imgnoiser/blob/master/wiki-docs/hvdvm-and-vvm-usage/vvm-model-obj-to-avPlots.png)
 
 The `my.obj$get.model()` function has a `select` parameter to get a list
 with only selected models, i.e. for specific channels. We can select the
