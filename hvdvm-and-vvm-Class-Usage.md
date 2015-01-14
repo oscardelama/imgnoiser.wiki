@@ -143,7 +143,7 @@ available:
 -   `lmrob`
 -   `smooth.spline`
 
-As this fitting functions allow a wide variety of options, in fact
+As these fitting functions allow a wide variety of options, in fact
 directing them to different mathematical models or fitting procedures,
 we have a broader amount of options than may it seem at first glance.
 For example, you can use the `lm()` with weights.
