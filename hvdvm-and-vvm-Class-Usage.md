@@ -227,64 +227,54 @@ arguments:
 
 <table>
 <caption><strong>Model predictions: lm</strong></caption>
-<thead>
-<tr class="header">
-<th align="center">mean</th>
-<th align="center">var</th>
-<th align="center">channel</th>
-<th align="center">sderr</th>
-<th align="center">lcl</th>
-<th align="center">ucl</th>
+<colgroup><col align="right">
+<col align="right">
+<col align="center">
+<col align="right">
+<col align="right">
+<col align="right">
+</colgroup><thead>
+<tr>
+    <th>mean</th>
+    <th>var</th>
+    <th>channel</th>
+    <th>fit.se</th>
+    <th>lcl</th>
+    <th>ucl</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td align="center">15.58</td>
-<td align="center">12.03</td>
-<td align="center">Red</td>
-<td align="center">3.40</td>
-<td align="center">5.36</td>
-<td align="center">18.71</td>
+<tr>
+    <td align="right">5.317</td>
+    <td align="right">2.937</td>
+    <td align="center">Red</td>
+    <td align="right">10.756</td>
+    <td align="right">-163.03</td>
+    <td align="right">168.9</td>
 </tr>
-<tr class="even">
-<td align="center">27.05</td>
-<td align="center">17.13</td>
-<td align="center">Red</td>
-<td align="center">3.37</td>
-<td align="center">10.52</td>
-<td align="center">23.73</td>
+<tr>
+    <td align="right">10.306</td>
+    <td align="right">5.246</td>
+    <td align="center">Red</td>
+    <td align="right">10.716</td>
+    <td align="right">-160.71</td>
+    <td align="right">171.2</td>
 </tr>
-<tr class="odd">
-<td align="center">46.97</td>
-<td align="center">25.98</td>
-<td align="center">Red</td>
-<td align="center">3.31</td>
-<td align="center">19.48</td>
-<td align="center">32.47</td>
+<tr>
+    <td align="right">19.976</td>
+    <td align="right">9.723</td>
+    <td align="center">Red</td>
+    <td align="right">10.639</td>
+    <td align="right">-156.20</td>
+    <td align="right">175.6</td>
 </tr>
-<tr class="even">
-<td align="center">81.55</td>
-<td align="center">41.37</td>
-<td align="center">Red</td>
-<td align="center">3.22</td>
-<td align="center">35.05</td>
-<td align="center">47.69</td>
-</tr>
-<tr class="odd">
-<td align="center">141.59</td>
-<td align="center">68.17</td>
-<td align="center">Red</td>
-<td align="center">3.09</td>
-<td align="center">62.12</td>
-<td align="center">74.22</td>
-</tr>
-<tr class="even">
-<td align="center">245.82</td>
-<td align="center">114.92</td>
-<td align="center">Red</td>
-<td align="center">2.92</td>
-<td align="center">109.20</td>
-<td align="center">120.64</td>
+<tr>
+    <td align="right">38.717</td>
+    <td align="right">18.406</td>
+    <td align="center">Red</td>
+    <td align="right">10.494</td>
+    <td align="right">-147.47</td>
+    <td align="right">184.3</td>
 </tr>
 </tbody>
 </table>
