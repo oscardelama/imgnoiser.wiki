@@ -624,7 +624,7 @@ summaries you want. You can pick them by index value (between 1 and 4)
 or by `channel` label. For example, lets get the summary for the `Blue`
 channel in the `weighted` model:
 
-    # Get a data frame with the model predictions
+```R 
     my.obj$print.model.summary('weighted', select='Blue')
     #> #-------
     #> # Model Name: "weighted"
@@ -663,6 +663,7 @@ channel in the `weighted` model:
     #>           psi   subsampling           cov 
     #>    "bisquare" "nonsingular" ".vcov.avar1" 
     #> seed : int(0)
+```
 
 This function calls the `base::summary()` function corresponding to the
 model family used for the model fitting. Those functions accepts other
