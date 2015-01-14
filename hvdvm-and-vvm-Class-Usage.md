@@ -177,7 +177,7 @@ fitting functions will appear in this output; nothing is sent "under the
 hood".
 
 Notice we did not input a formula, it has been inferred from the source
-data model and by the default argument for the `degree` parameter, which
+data model variables and by the default argument for the `degree` parameter of that function, which
 for the `hvdvm` class is `1` for the `vvm` one is `2`. This argument
 indicates a linear relationship with the predicted variable `var` being
 predicted by a first or second degree polynomial on `mean`. If you set
@@ -193,10 +193,7 @@ function we just did, is the name for the model we are fitting
 (`model.name` parameter). By default the function uses the
 `fit.model.name` option value; which by default is `standard`.
 
-We can call the `my.obj$fit.model()` function again but with an argument
-for the `model.name` parameter different to `standard` to do not
-overwrite the fitting we just did, or we can omit again this argument to
-overwrite that model.
+We can call the `fit.model()` function again but with an argument for the `model.name` parameter different to `standard` to do not overwrite the model we just fitted, or we can omit again this argument to overwrite that model.
 
 Lets fit a robust linear model using as weight the reciprocal squared
 values of the mean:
@@ -297,9 +294,9 @@ The columns in the resulting data frame are:
 1.  `mean`: The predictor variable.
 2.  `var`: The predicted variable.
 3.  `channel`: The grouping factor.
-4.  `sderr`: The prediction standard error.
-5.  `lcl`: The lower confidence limit.
-6.  `ucl`: The upper confidence limit.
+4.  `fit.se`: The prediction standard error.
+5.  `lcl`: The prediction interval lower limit.
+6.  `ucl`: The prediction interval upper limit.
 
 The confidence limits are computed using as *"confidence factor"* the
 `confid.factor` option value, currently when we fit the model calling
