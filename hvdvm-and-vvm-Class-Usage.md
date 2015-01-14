@@ -10,17 +10,17 @@ In the code examples, the function output is presented prefixed with `#>`, while
 - - - - 
 Table of Contents
 -----------------
-- [Getting Help about a Class components](#Getting-Help-about-a-Class-Components)
-- [Introduction to Model Fitting](#Introduction-to-Model-Fitting)  
-    * [Model Data Source](#Model-Data-Source)
+- [Getting Help about a Class components](#getting-help-about-a-class-components)
+- [Introduction to Model Fitting](#introduction-to-model-fitting)  
+    * [Model Data Source](#model-data-source)
     * [Model Family](#model-family)
 - [Fitting a Model](#Fitting-a-Model)
-    * [Model Predictions](#Model-Predictions)
-    * [Model Summary](#Model-Summary)
-    * [Model Objects](#Model Objects)
-    * [List, Query and Remove Fitted Models](#List-Query-and-Remove-Fitted-Models)
-- [Plotting](#Plotting)
-- [Persistence](#Persistence)
+    * [Getting Model Predictions](#getting-model-predictions)
+    * [Model Summary](#model-summary)
+    * [Model Objects](#model-objects)
+    * [List, Query and Remove Fitted Models](#list-query-and-remove-fitted-models)
+- [Plotting](#plotting)
+- [Persistence](#persistence)
 
 - - - - 
 
@@ -212,8 +212,8 @@ correspond to the `my.obj$fit.model()` function are passed directly to
 the fitting function. This allows the use any and every parameter
 available for them.
 
-Model Predictions
------------------
+Getting Model Predictions
+--------------------------
 
 We can get the predictions from the `standard` model we just fit, by
 calling the `my.obj$get.model.predictions()` function with the default
@@ -226,7 +226,7 @@ arguments:
 ```
 
 <table>
-<caption><strong>Model predictions: lm</strong></caption>
+<caption><strong>Model predictions</strong></caption>
 <colgroup><col align="right">
 <col align="right">
 <col align="center">
