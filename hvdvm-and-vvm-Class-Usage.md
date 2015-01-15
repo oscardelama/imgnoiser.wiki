@@ -794,7 +794,7 @@ individually.
 By default, without any argument, the `my.obj$plot()` function just
 plots the standard data model observations. Using the `model.name`
 parameter, we can include a fitted model in the plot. As a convenience,
-if we set this parameter to `TRUE`, *the default model* will be plotted.
+if we set this parameter to `TRUE`, *the default model* is plotted.
 As we already saw, this is the one with the same name as the
 `fit.model.name` option value, which by default is `standard`.
 
