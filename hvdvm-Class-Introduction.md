@@ -835,6 +835,7 @@ fit.model(
   model.family = imgnoiser.option("fit.model.family"),
   degree = 1L,
   formula = NULL,
+  conf.level = imgnoiser.option('conf.level')
   model.data.name = imgnoiser.option("fit.model.data"),
   ...
 )
@@ -860,7 +861,11 @@ Get the values predicted by a fitted model.
 
 ```R
 get.model.predictions(
-  model.name = imgnoiser.option("fit.model.name")
+  model.name = imgnoiser.option('fit.model.name'),
+  x = NULL,
+  select = NULL,
+  conf.level = NULL,
+  ...
 )
 ```
 
@@ -917,12 +922,14 @@ plot(
   model.name = FALSE,
   obs = TRUE,
   print = TRUE,
-  fit = TRUE,
-  confid = FALSE,
-  main = NA,
-  subt = NA,
-  xlab = NA,
-  ylab = NA,
+  fit = FALSE,
+  pred.int = FALSE,
+  x = NULL,
+  y = NULL,
+  tlab = NULL,
+  slab = NULL,
+  xlab = NULL,
+  ylab = NULL,
   xlim = NULL,
   ylim = NULL,
   warnings = FALSE
