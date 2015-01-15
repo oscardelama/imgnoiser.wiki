@@ -747,8 +747,7 @@ fitted.
     #> [1] "lmrob(formula = var ~ mean, data = model.src(\"std.var\"), weights = 1/mean^2)"
 ```
 
-The `my.obj$exists.model` function help us to find out if a particular
-model exists.
+The `my.obj$exists.model` function tests if a model with a given name already exists .
 
 ```R
     # We have a model named 'weighted'
@@ -762,8 +761,7 @@ model exists.
 ```
 
 To remove a model, we call the, `my.obj$remove.model()` function. In
-this case, for security reasons, there is no default name, you must be
-specify it.
+this case, for security reasons, there is no default model name, you must specify it.
 
 ```R
     # We have a model named 'standard' ...
