@@ -932,7 +932,7 @@ plot(
   ylab       = NULL,
   xlim       = NULL,
   ylim       = NULL,
-  warnings  = FALSE
+  warnings   = FALSE
 )
 ```
 
