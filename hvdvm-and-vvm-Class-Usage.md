@@ -882,7 +882,7 @@ By default when we save an object, we also save in the same file all the
 `imgnoiser` package options. Correspondingly, when we load an object, by
 default, we also load all the `imgnoiser` package options. The
 `save.options` and `load.options` parameters in those functions allows
-to change that behaviour and save or load the package options only when
+to change that behavior and save or load the package options only when
 desired.
 
 ```R
