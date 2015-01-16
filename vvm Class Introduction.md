@@ -370,10 +370,10 @@ Create a new instance of the vvm class.
 
 ```R
 new(
-  channel.labels = imgnoiser.option("channel.labels"),
-  green.channels = imgnoiser.option("green.channels"),
+  channel.labels   = imgnoiser.option("channel.labels"),
+  green.channels   = imgnoiser.option("green.channels"),
   has.RGGB.pattern = imgnoiser.option("has.RGGB.pattern"),
-  avg.green.label = imgnoiser.option("avg.green.channel.label")
+  avg.green.label  = imgnoiser.option("avg.green.channel.label")
 )
 ```
 
@@ -401,11 +401,11 @@ digest.to.rgb(
   file.name.to   = stop("The 'file.name.to' argument is missing."),
   path.to.files  = './',
   file.name.ext  = '.pgm',
-  is.neutral = FALSE,
-  map.to.rgb = NULL,
-  rgb.scale = 255,
-  rgb.labels = imgnoiser.option('rgb.labels'),
-  tone.curve = imgnoiser.option('tone.curve.id'),
+  is.neutral     = FALSE,
+  map.to.rgb     = stop("The 'map.to.rgb' argument is missing."),
+  rgb.scale      = 255,
+  rgb.labels     = imgnoiser.option('rgb.labels'),
+  tone.curve     = imgnoiser.option('tone.curve.id'),
 )
 ```
 
@@ -469,11 +469,11 @@ Fit a model to the noise data.
 
 ```R
 fit.model(
-  model.name = imgnoiser.option("fit.model.name"),
-  model.family = imgnoiser.option("fit.model.family"),
-  degree = 2L,
-  formula = NULL,
-  conf.level = imgnoiser.option('conf.level')
+  model.name      = imgnoiser.option("fit.model.name"),
+  model.family    = imgnoiser.option("fit.model.family"),
+  degree          = 2L,
+  formula         = NULL,
+  conf.level      = imgnoiser.option('conf.level')
   model.data.name = imgnoiser.option("fit.model.data"),
   ...
 )
@@ -487,7 +487,7 @@ Print a fitted model summary.
 ```R
 print.model.summary(
   model.name = imgnoiser.option("fit.model.name"),
-  select = NULL,
+  select     = NULL,
   ...
 )
 ```
@@ -500,8 +500,8 @@ Get the values predicted by a fitted model.
 ```R
 get.model.predictions(
   model.name = imgnoiser.option('fit.model.name'),
-  x = NULL,
-  select = NULL,
+  x          = NULL,
+  select     = NULL,
   conf.level = NULL,
   ...
 )
@@ -558,19 +558,19 @@ Plot a fitted model and its source data.
 ```R
 plot(
   model.name = FALSE,
-  obs = TRUE,
-  print = TRUE,
-  fit = FALSE,
-  pred.int = FALSE,
-  x = NULL,
-  y = NULL,
-  tlab = NULL,
-  slab = NULL,
-  xlab = NULL,
-  ylab = NULL,
-  xlim = NULL,
-  ylim = NULL,
-  warnings = FALSE
+  obs        = TRUE,
+  print      = TRUE,
+  fit        = FALSE,
+  pred.int   = FALSE,
+  x          = NULL,
+  y          = NULL,
+  tlab       = NULL,
+  slab       = NULL,
+  xlab       = NULL,
+  ylab       = NULL,
+  xlim       = NULL,
+  ylim       = NULL,
+  warnings   = FALSE
 )
 ```
 
