@@ -774,7 +774,7 @@ Compute and collect statistics from the raw images files.
 digest(
   file.name.from = stop("The 'file.name.from' argument is missing."),
   file.name.to   = stop("The 'file.name.to' argument is missing."),
-  path.to.files  = './',
+  file.path      = './',
   file.name.ext  = '.pgm'
 )
 ```
@@ -932,6 +932,7 @@ plot(
   ylab       = NULL,
   xlim       = NULL,
   ylim       = NULL,
+  with       = NULL,
   warnings   = FALSE
 )
 ```
