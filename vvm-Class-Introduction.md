@@ -387,7 +387,9 @@ digest(
   file.name.from = stop("The 'file.name.from' argument is missing."),
   file.name.to   = stop("The 'file.name.to' argument is missing."),
   file.path      = './',
-  file.name.ext  = '.pgm'
+  file.name.ext  = '.pgm',
+  min.raw        = 0,
+  max.raw        = NULL
 )
 ```
 
@@ -402,6 +404,8 @@ digest.to.rgb(
   file.path      = './',
   file.name.ext  = '.pgm',
   is.neutral     = FALSE,
+  min.raw        = 0,
+  max.raw        = NULL,
   map.to.rgb     = stop("The 'map.to.rgb' argument is missing."),
   rgb.scale      = 255,
   rgb.labels     = imgnoiser.option('rgb.labels'),
