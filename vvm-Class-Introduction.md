@@ -20,7 +20,7 @@ Table of Contents
     * [Variance Result](#variance-result)
     * [Covariance Result](#covariance-result)
 - [Usage of other *vvm* functions](#other-vvm-functions)
-- [Summary of *vvm* Members](#summary-of-vvm-members)
+- [Summary of *vvm* Components](#summary-of-vvm-components)
 
 - - - - 
 
@@ -357,8 +357,8 @@ There are more `vvm` class functions you can call from your class
 object, they are introduced in the [*"hvdvm and vvm Class Usage"*
 vignette](hvdvm-and-vvm-usage.html).
 
-Summary of `vvm` Members
-========================
+Summary of `vvm` Components
+============================
 
 You can get this summary issuing the R command `help('vvm')`. However,
 the format in that help is not as easy to read like this one.
