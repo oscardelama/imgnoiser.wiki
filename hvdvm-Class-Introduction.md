@@ -772,10 +772,8 @@ Compute and collect statistics from the raw images files.
 
 ```R
 digest(
-  file.name.from = stop("The 'file.name.from' argument is missing."),
-  file.name.to   = stop("The 'file.name.to' argument is missing."),
-  file.path      = './',
-  file.name.ext  = '.pgm'
+  photo.conds.file = stop("The 'photo.conds.file' argument is required."),
+  crop.files.path = './'
 )
 ```
 
