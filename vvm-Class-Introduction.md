@@ -570,6 +570,7 @@ plot(
   ylab       = NULL,
   xlim       = NULL,
   ylim       = NULL,
+  with       = NULL,
   warnings   = FALSE
 )
 ```
