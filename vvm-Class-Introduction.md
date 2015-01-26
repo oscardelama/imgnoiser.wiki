@@ -399,17 +399,18 @@ Compute and collect statistics from RGB images obtained converting the raw image
 
 ```R
 digest.to.rgb(
-  file.name.from = stop("The 'file.name.from' argument is missing."),
-  file.name.to   = stop("The 'file.name.to' argument is missing."),
-  file.path      = './',
-  file.name.ext  = '.pgm',
-  is.neutral     = FALSE,
-  min.raw        = 0,
-  max.raw        = NULL,
-  map.to.rgb     = stop("The 'map.to.rgb' argument is missing."),
-  rgb.scale      = 255,
-  rgb.labels     = imgnoiser.option('rgb.labels'),
-  tone.curve     = imgnoiser.option('tone.curve.id'),
+  file.name.from  = stop("The 'file.name.from' argument is missing."),
+  file.name.to    = stop("The 'file.name.to' argument is missing."),
+  file.path       = './',
+  file.name.ext   = '.pgm',
+  min.raw         = 0,
+  max.raw         = NULL,
+  is.neutral      = FALSE,
+  map.to.rgb      = stop("The 'map.to.rgb' argument is missing."),
+  rgb.scale       = 255,
+  rgb.labels      = imgnoiser.option('rgb.labels'),
+  use.camera.tc   = TRUE,
+  conv.tone.curve = imgnoiser.option('tone.curve.id')
 )
 ```
 
