@@ -414,6 +414,22 @@ digest.to.rgb(
 )
 ```
 
+## digest.from.rgb() ##
+
+Compute and collect statistics from RGB images.
+
+```R
+digest.to.rgb(
+  file.name.from  = stop("The 'file.name.from' argument is missing."),
+  file.name.to    = stop("The 'file.name.to' argument is missing."),
+  file.path       = './',
+  file.name.ext   = '.tif',
+  rgb.labels      = imgnoiser.option('rgb.labels'),
+  file.scale      = 1,
+  rgb.scale       = 255
+)
+```
+
 var.df
 ------
 
