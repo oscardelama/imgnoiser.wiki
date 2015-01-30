@@ -389,7 +389,7 @@ digest(
   file.path      = './',
   file.name.ext  = '.pgm',
   min.raw        = 0,
-  max.raw        = NULL
+  max.raw        = Inf
 )
 ```
 
