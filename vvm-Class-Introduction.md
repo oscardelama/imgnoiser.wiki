@@ -430,6 +430,17 @@ digest.from.rgb(
 )
 ```
 
+append.from()
+--------------
+
+Append the data collected with other vvm instance object.
+
+```R
+append.from = function(
+  vvm.obj = stop("Missing 'vvm.obj' argument.")
+)
+```
+
 var.df
 ------
 
