@@ -393,18 +393,18 @@ digest(
 )
 ```
 
-## digest.to.rgb() ##
+## digest.as.rgb() ##
 
 Compute and collect statistics from RGB images obtained converting the raw image samples.
 
 ```R
-digest.to.rgb(
+digest.as.rgb(
   file.name.from  = stop("The 'file.name.from' argument is missing."),
   file.name.to    = stop("The 'file.name.to' argument is missing."),
   file.path       = './',
   file.name.ext   = '.pgm',
   min.raw         = 0,
-  max.raw         = NULL,
+  max.raw         = Inf,
   is.neutral      = FALSE,
   map.to.rgb      = stop("The 'map.to.rgb' argument is missing."),
   rgb.scale       = 255,
@@ -419,7 +419,7 @@ digest.to.rgb(
 Compute and collect statistics from RGB images.
 
 ```R
-digest.to.rgb(
+digest.from.rgb(
   file.name.from  = stop("The 'file.name.from' argument is missing."),
   file.name.to    = stop("The 'file.name.to' argument is missing."),
   file.path       = './',
