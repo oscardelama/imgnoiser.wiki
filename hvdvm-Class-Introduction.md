@@ -775,7 +775,7 @@ digest(
   photo.conds.file = stop("The 'photo.conds.file' argument is required."),
   crop.files.path  = './',
   min.raw          = 0,
-  max.raw          = NULL
+  max.raw          = Inf
 )
 ```
 
