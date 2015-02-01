@@ -410,7 +410,7 @@ digest.as.rgb(
   rgb.scale       = 255,
   rgb.labels      = imgnoiser.option('rgb.labels'),
   use.camera.tc   = TRUE,
-  conv.tone.curve = imgnoiser.option('tone.curve.id')
+  target.tc       = imgnoiser.option('tone.curve.id')
 )
 ```
 
