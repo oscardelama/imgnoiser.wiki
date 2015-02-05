@@ -357,7 +357,7 @@ There are more `vvm` class functions you can call from your class
 object, they are introduced in the [*"hvdvm and vvm Class Usage"*
 vignette](hvdvm-and-vvm-usage.html).
 
-Summary of `vvm` Components
+Summary of vvm Components
 ============================
 
 You can get this summary issuing the R command `help('vvm')`. However,
