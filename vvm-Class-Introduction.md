@@ -60,7 +60,7 @@ Noise"*](http://www.odelama.com/photo/Use-of-Linear-Regressions-to-Model-Camera-
 describes the practical application of that model. The article
 [*"Handling Heteroscedastic Data from Camera Sensor
 Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from-Camera-Sensor-Noise/#h-solve-hetero)
-explains how to handle the heteroscedasticity that appear in the
+explains how to handle the heteroscedasticity that appears in the
 *Variance Versus Mean* relationship.
 
 Input data for the *vvm* Class
@@ -163,7 +163,7 @@ In the `imgnoiser` package most of those variables are read-only. However, techn
 Digesting the Image Samples
 ===========================
 
-The function that reads and process the image samples in the `vvm` class
+The function that reads and processes the image samples in the `vvm` class
 is called `digest()`. We must feed that function with a sequence of
 image samples, prepared as described in the section [*"Input data for
 the vvm Procedure"*](#input-data-for-the-vvm-class).
@@ -174,7 +174,7 @@ The `vvm$digest()` function will receive arguments specifying that set of sample
 
 The file sequence may contain gaps, and the letter case is relevant. All the files found in the given folder within the given range will be processed by the `digest()` function. 
 
-If you have a set of sample file names not meeting this conditions, you can call the `vvm$digest()` function using as argument for the `file.name.from` parameter a vector containing explicitly the sample file names. The package functions `select.file.range` and `file.name.seq` can help you to build that vector.
+If you have a set of sample file names not meeting these conditions, you can call the `vvm$digest()` function using as argument for the `file.name.from` parameter a vector containing explicitly the sample file names. The package functions `select.file.range` and `file.name.seq` can help you to build that vector.
 
 When the `show.progress` option is `TRUE` --as it is by default-- a
 progress bar will appear showing you how much of the process was already
