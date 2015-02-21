@@ -33,7 +33,7 @@ Noise"*](http://www.odelama.com/photo/Use-of-Linear-Regressions-to-Model-Camera-
 describes the practical application of that model. The article
 [*"Handling Heteroscedastic Data from Camera Sensor
 Noise"*](http://www.odelama.com/data-analysis/Handling-Heteroscedastic-Data-from-Camera-Sensor-Noise/#h-solve-hetero)
-explains how to handle the heteroscedasticity that appear in the data
+explains how to handle the heteroscedasticity that appears in the data
 computed by the `hvdvm` and `vvm` class.
 
 In the code examples, the function output is presented prefixed with `#>`, while a single prefix `#` represents real (user) comments.
@@ -206,7 +206,7 @@ following columns.
 -   `focal.length`
 
 The sequence of the columns is not significant and there can be also
-other one. Except for `crop.file.name` the exact values in these
+other ones. Except for `crop.file.name` the exact values in these
 columns are not important, the procedure will just distinguish the
 different values in them. For example, `shutter.speed` can contain
 `'1/50'` or `0.02` or just `'50'`.
@@ -222,7 +222,7 @@ from the photo file indicated in the column `FileName` in the output of
 ExifTool.
 
 As the rows in the `ExifTool` .csv file are sorted by photo file name,
-and the the crop files has a name with with an increasing numeric suffix
+and each crop file name has an increasing numeric suffix
 (e.g. `crop_1.fit`, `crop_2.fit`, etc.) with the same sequence of the
 .csv sorted photo file names (that is the way `Iris` software will
 produce those crops), we can easily add the `crop.file.name` column and
@@ -236,7 +236,7 @@ the crop file names should also be correct, so the class can open and
 read those image files, they must not include the file path, but just
 the file name and extension (e.g. `crop_12.fit`).
 
-Finally we need to add the `lighting` column with information based on
+Finally, we need to add the `lighting` column with information based on
 our notes about the changes in the intensity of the light over the
 target scene. The exact values for this column are not important. The
 class will just distinguish between the different values of this
@@ -456,7 +456,7 @@ samples, which you can read after its processing.
 Variance Result
 ---------------
 
-we can get the resulting *variance*, reading the `hvdvm$var.df`
+We can get the resulting *variance*, reading the `hvdvm$var.df`
 variable.
 
 For the `hvdvm` technique used by this class, this variance is half of
