@@ -1,6 +1,6 @@
-The `hvdvm` and the `vvm` classes process the raw image samples in different way, and correspondingly their output must be interpreted in different way. From the point of view of these classes implementation, this means they have very different `digest()` functions and the data in their `var.df` and `cov.df` variables have different meanings. However, from an operational point of view, everything else in these classes works in the same way and with the same semantics. Of course, everything derived from their data, as plot or a fitted models must be interpreted considering the nature of their data.
+The `hvdvm` and the `vvm` classes process the raw image samples in different way, and correspondingly their output must also be interpreted in a different way. From the point of view of these classes implementation, this means they have very different `digest()` functions and the data in their `var.df` and `cov.df` variables have different meanings. However, from an operational point of view, everything else in these classes works in the same way and with the same semantics. Of course, everything derived from their data, as plot or a fitted models must be interpreted considering its source class.
 
-This vignette describes the functionality in the *hvdvm* and the *vvm* classes with the same behaviour. Before to read this vignette we encourage you to read first the [*"hvdvm class usage"*](hvdvm-introduction.html) or the [*"vvm class usage"*](vvm-introduction.html) vignette, because this one is the follow up of both of them.
+This vignette describes the functionality in the *hvdvm* and the *vvm* classes with a common behaviour. Before to read this vignette we encourage you to read first the [*"hvdvm class usage"*](hvdvm-introduction.html) or the [*"vvm class usage"*](vvm-introduction.html) vignette, because this one is the follow up of both of them.
 
 In the examples, instead of the `my.hvdvm` or the `my.vvm` object ---when possible--- we will use `my.obj` to represent an object that can be instance of `hvdvm` or the `vvm` class.
 
@@ -117,7 +117,7 @@ Actually, only one data source exists by default and its called the
 standard data model and its named `std.var`. This model comes from the
 *variance* result we got after calling to the `hvdvm$digest()` function.
 
-Actually &mdash;by default&mdash; only one *model data source* exists and its named `std.var`. This model comes from the noise *variance* result we get after calling to the either of the `digest()` function, in the `vvm` or the `hvdvm` class. In particular, the `std.var` data model contains data from the `var.df` variable, where `mean` is the predictor variable (x) and `var` is the predicted one (y). This observations are grouped by `channel`.
+Actually &mdash;by default&mdash; only one *model data source* exists and its named `std.var`. This model comes from the noise *variance* result we get after calling to the either of the `digest()` function, in the `vvm` or the `hvdvm` class. In particular, the `std.var` data model contains data from the `var.df` variable, where `mean` is the predictor variable (x) and `var` is the predicted one (y). These observations are grouped by `channel`.
 
 You can add more data models at your will by changing the
 `get.model.predictions` option value.
@@ -157,7 +157,7 @@ You can add more fitting function at your taste by changing the
 Fitting a Model
 ===============
 
-We can start using a simple (OLS: ordinary least squares) line fitting.
+We can start using a simple OLS (ordinary least squares) line fitting.
 To this effect we will leave the default value for all the
 `hvdvm$fit.model()` function arguments:
 
@@ -367,7 +367,7 @@ again by yourself as in the following example.
 </tbody>
 </table>
 
-This model predictions span the complete range of predictor values in
+These model predictions span the complete range of predictor values in
 the original data source:
 
 ```R
@@ -666,7 +666,7 @@ channel in the `weighted` model:
 ```
 
 This function calls the `base::summary()` function corresponding to the
-model family used for the model fitting. Those functions accepts other
+model family used for the model fitting. Those functions accept other
 parameters you can also specify when calling to the
 `my.obj$print.model.summary()` function.
 
@@ -786,9 +786,9 @@ questions.
 
 With the data we get through the variables `my.obj$var.df`,
 `my.obj$cov.df`, `hvdvm$photo.conditions.df` and the
-`my.obj$get.model.predictions()` function, we can built any kind of plot
-we want. However the function `my.obj$plot()` provides an easy way to
-plot the data and a model already fitted, either together or
+`my.obj$get.model.predictions()` function, we can build any kind of plot
+we want. However, the function `my.obj$plot()` provides an easy way to
+plot the data and the predictions of a model already fitted, either together or
 individually.
 
 By default, without any argument, the `my.obj$plot()` function just
@@ -881,14 +881,14 @@ extension.
 By default when we save an object, we also save in the same file all the
 `imgnoiser` package options. Correspondingly, when we load an object, by
 default, we also load all the `imgnoiser` package options. The
-`save.options` and `load.options` parameters in those functions allows
+`save.options` and `load.options` parameters in those functions allow us
 to change that behavior and save or load the package options only when
 desired.
 
 ```R
     # Save the my.hvdvm object, and the package options, in a file named 'my.hvdvm'
     imgnoiser.save(my.hvdvm)
-    # Save the my.hvdvm object in a particula path and file name without
+    # Save the my.hvdvm object in a particular path and file name without
     # saving also the package options
     imgnoiser.save(my.hvdvm, 'path/to/my.object', save.options = FALSE)
 
