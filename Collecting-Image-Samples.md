@@ -259,7 +259,7 @@ There is more than one way to tell to `imgnoiser` which channel should
 be labeled as green, red or blue. You will see that in the documentation
 of the package functions and in the usage vignette.
 
-Sometimes, it is usefull to distinguish one green channel from the other
+Sometimes, it is useful to distinguish one green channel from the other
 one. It is customary to refer to them as the green channel in the red
 row or the green channel in the blue row, for example as `Green B` and
 `Green R`. Also can be useful to get the average values considering both
